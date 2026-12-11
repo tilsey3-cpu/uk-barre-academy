@@ -129,7 +129,7 @@ ${COURSES.map((c) => `- ${c.long}, ${c.time}, at ${c.venue}, ${c.area}, London. 
 
 ## 2026 Founders programme (completed, all sold out)
 
-${FOUNDERS_2026.map((d) => `- ${d.date}, ${d.venue}`).join('\n')}
+${FOUNDERS_2026.map((d) => `- ${d.date}${d.venue ? `, ${d.venue}` : ''}`).join('\n')}
 
 ## Free online masterclass
 

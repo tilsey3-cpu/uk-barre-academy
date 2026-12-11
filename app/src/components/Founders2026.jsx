@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { sx } from '../lib/sx.js';
 import { FOUNDERS_2026, MODULES, TRAINED } from '../site.js';
 import { REVIEW_CAPTION, TESTIMONIALS } from '../testimonials.js';
@@ -17,9 +18,10 @@ const QUOTE = TESTIMONIALS.find((t) => t.title === 'Well-balanced training');
 
 const S = {
   // The ink of the dates section fades into cream as you scroll, instead of a hard edge.
-  section: sx('position: relative; color: var(--ink); background: linear-gradient(180deg, var(--ink) 0, #2b2621 clamp(50px, 6vh, 70px), #8f877d clamp(130px, 16vh, 170px), #e9e3da clamp(200px, 24vh, 250px), var(--cream) clamp(250px, 30vh, 310px), var(--cream) 100%); padding-top: clamp(260px, 34vh, 360px);'),
+  section: sx('position: relative; color: var(--ink); background-color: var(--cream); background-color: color-mix(in oklab, var(--ink), var(--cream) calc(var(--t, 1) * 100%)); background-image: linear-gradient(180deg, var(--ink) 0, rgba(14,13,11,0) clamp(180px, 26vh, 280px)); padding-top: clamp(150px, 20vh, 220px);'),
+  content: sx('opacity: var(--o, 1);'),
   head: sx('display: grid; gap: 20px 64px; align-items: end;'),
-  h2: sx('margin: 0; font-size: clamp(44px, 6.2vw, 96px); line-height: .95; font-weight: 400; letter-spacing: -0.045em;'),
+  h2: sx('margin: 0;'),
   lead: sx('margin: 0; max-width: 460px; color: var(--muted);'),
   record: sx('margin: clamp(36px, 5vh, 56px) 0 clamp(36px, 5vh, 56px); padding: 0; list-style: none; display: grid; border-top: 1px solid var(--line);'),
   recItem: sx('padding: 18px 20px 0 0; display: flex; flex-direction: column; gap: 6px;'),
@@ -44,12 +46,39 @@ const S = {
 
 // Past courses: the four sold-out 2026 Founders training days, as a record of the launch.
 export default function Founders2026() {
+  const ref = useRef(null);
+
+  // As the section scrolls in, its ground turns from the ink of the dates above to cream, and the content
+  // fades up once the ground is light enough to read on. Reduced motion: cream from the start.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight * 0.9 - r.top) / (innerHeight * 0.8)));
+      const eased = t * t * (3 - 2 * t);
+      el.style.setProperty('--t', eased.toFixed(3));
+      el.style.setProperty('--o', Math.min(1, Math.max(0, (eased - 0.35) / 0.5)).toFixed(3));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    return () => {
+      removeEventListener('scroll', onScroll);
+      removeEventListener('resize', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section id="founders" className="panel founders-s" style={S.section}>
-      <div className="w">
+    <section ref={ref} id="founders" className="panel founders-s" style={S.section}>
+      <div className="w" style={S.content}>
         <div className="fhead" style={S.head}>
-          <h2 className="rv" style={S.h2}>Past courses.</h2>
-          <p className="rv t-lead" style={S.lead}>
+          <h2 className="rv t-h2" style={S.h2}>Past courses.</h2>
+          <p className="rv t-body" style={S.lead}>
             Our 2026 Founders programme sold out on every date. Four training days in London studios, where the first UBA
             instructors trained in the method.
           </p>
@@ -84,7 +113,7 @@ export default function Founders2026() {
                       <span style={S.sub}>{d.sub}</span>
                     </span>
                   </span>
-                  <span style={S.venue}>{d.venue}</span>
+                  {d.venue ? <span style={S.venue}>{d.venue}</span> : null}
                 </figcaption>
               </figure>
             </li>
