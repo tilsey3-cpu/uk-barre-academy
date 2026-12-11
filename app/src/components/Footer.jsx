@@ -1,6 +1,6 @@
 import { asset } from '../asset.js';
 import { sx } from '../lib/sx.js';
-import { ACCREDITATION, EMAIL, INSTAGRAM_URL, NAV, NEXT_DATE, NEXT_YEAR, PAST_VENUE, ROUTES, TYPEFORM_URL, external } from '../site.js';
+import { ACCREDITATION, COURSES, EMAIL, INSTAGRAM_URL, NAV, ROUTES, external } from '../site.js';
 import { useSite } from './Site.jsx';
 import { Instagram } from './Icons.jsx';
 import { CimspaLogo } from './Accreditation.jsx';
@@ -29,7 +29,7 @@ export default function Footer() {
           <div>
             <img src={asset('media/uba-logo-white.png')} alt="UK Barre Academy" width="128" height="42" style={S.logo} loading="lazy" />
             <p className="t-small" style={S.about}>
-              A new standard for Barre education, founded by Maggie Paterson. {ACCREDITATION}
+              Raising the standard of Barre education, founded by Maggie Paterson. {ACCREDITATION}
             </p>
             <CimspaLogo white height={40} style={S.cimspa} />
           </div>
@@ -44,28 +44,25 @@ export default function Footer() {
           </nav>
           <div className="t-small">
             <p className="t-label" style={S.label}>Venues</p>
-            <p style={{ margin: 0 }}>
-              {NEXT_DATE.venue}
-              <br />
-              <span style={S.dim}>{NEXT_DATE.area}, {NEXT_DATE.postcode}</span>
-            </p>
-            <p style={{ margin: '12px 0 0' }}>
-              {PAST_VENUE.venue}
-              <br />
-              <span style={S.dim}>{PAST_VENUE.area}, {PAST_VENUE.postcode}</span>
-            </p>
+            {COURSES.map((c, i) => (
+              <p key={c.id} style={{ margin: i ? '12px 0 0' : 0 }}>
+                {c.venue}
+                <br />
+                <span style={S.dim}>{c.area} · {c.dayMonth}</span>
+              </p>
+            ))}
           </div>
           <div className="t-small">
             <p className="t-label" style={S.label}>Contact</p>
             <p style={{ margin: 0 }}><a className="ul" href={`mailto:${EMAIL}`} style={S.link}>{EMAIL}</a></p>
             <p style={{ margin: '12px 0 0' }}>
-              <a href={TYPEFORM_URL} {...external} style={S.link}>Register for {NEXT_YEAR.year} dates →</a>
+              <a href={ROUTES.masterclass} style={S.link}>Free online masterclass →</a>
             </p>
             <a className="btn" href={INSTAGRAM_URL} {...external} style={S.insta}><Instagram />@ukbarreacademy</a>
           </div>
         </div>
         <div style={S.base}>
-          <span>© 2026 UK Barre Academy</span>
+          <span>© 2027 UK Barre Academy</span>
           <span style={S.baseLinks}>
             <a href={ROUTES.privacy} style={S.link}>Privacy Policy</a>
             <a href={ROUTES.complaints} style={S.link}>Complaints Policy</a>

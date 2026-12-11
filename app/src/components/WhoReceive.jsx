@@ -16,8 +16,8 @@ const SUITABLE = [
 const INCLUDES = [
   'Full practical training day',
   '8-module UBA Method',
-  'Training manual and workbook',
-  'Teaching resources and class planning',
+  'Comprehensive training manual',
+  'Online practice resource library',
   'Up to 3 months to practise',
   'Practical video assessment',
   'Certification on successful assessment',
@@ -67,7 +67,7 @@ export default function WhoReceive() {
         </div>
         <div className="boxes">
           <div className="rv" style={S.light}>
-            <p className="t-h3" style={{ margin: '0 0 6px' }}>The programme is suitable for</p>
+            <p className="t-h3" style={{ margin: '0 0 6px' }}>The course is suitable for</p>
             <ul style={S.list}>
               {SUITABLE.map((item) => (
                 <li key={item} className="t-small" style={S.liLight}>

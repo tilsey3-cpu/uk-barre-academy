@@ -32,7 +32,11 @@ for (const [page, meta] of Object.entries(PAGES)) {
     .replaceAll('%SITE_URL%', siteUrl);
 
   // No placeholder "coming soon" copy; the one exception is the announced next-year dates.
-  if (/coming soon/i.test(html.replace(/New \d{4} dates coming soon/g, ''))) throw new Error(`"coming soon" copy found in ${meta.file}`);
+  if (/coming soon/i.test(html)) throw new Error(`"coming soon" copy found in ${meta.file}`);
+  // Retired offers must never reappear: the 2026 founding rate, the £425 option, two-day courses and the waitlist.
+  for (const bad of [/£250/, /£425/, /two-day|two day/i, /waitlist/i]) {
+    if (bad.test(html)) throw new Error(`retired copy ${bad} found in ${meta.file}`);
+  }
   if (/%[A-Z_]+%/.test(html)) throw new Error(`unfilled placeholder in ${meta.file}`);
   await writeFile(`dist/${meta.file}`, html);
   console.log(`Pre-rendered dist/${meta.file} (${Math.round(html.length / 1024)} KB)`);

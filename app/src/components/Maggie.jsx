@@ -1,5 +1,6 @@
 import { sx } from '../lib/sx.js';
 import Picture from './Picture.jsx';
+import PullQuote from './PullQuote.jsx';
 
 const GRADE = 'filter: saturate(0.8) contrast(1.05) brightness(0.99) sepia(0.08);';
 const CHIP = 'position: absolute; padding: 12px 16px; border-radius: 12px; background: var(--warm); color: var(--paper); text-align: center;';
@@ -28,8 +29,8 @@ const PHOTOS = [
     alt: 'Maggie correcting a trainee’s position at the barre',
     img: sx(`display: block; width: 100%; aspect-ratio: 4 / 4.4; max-height: 340px; object-fit: cover; object-position: 50% 28%; ${GRADE}`),
     chip: sx(`${CHIP} left: -10px; top: -14px;`),
-    n: '01',
-    l: 'Founding cohort',
+    n: '50+',
+    l: 'Teachers trained',
     sizes: '(max-width: 760px) calc(50vw - 26px), 34vw',
   },
 ];
@@ -50,10 +51,11 @@ export default function Maggie() {
     <section id="maggie" className="panel" style={S.section}>
       <div className="w">
         <div style={{ textAlign: 'center' }}>
-          <h2 className="rv t-h2" style={S.h2}>Forty years of movement, in one method.</h2>
+          <h2 className="rv t-h2" style={S.h2}>40+ years of teaching, in one method.</h2>
           <p className="rv t-body" style={S.body}>
-            Maggie Paterson, founder of UK Barre Academy, brings her experience across ballet, dance, Pilates, yoga and
-            fitness to every module, from alignment and core strength to musicality and confident class delivery.
+            Maggie Paterson, founder of UK Barre Academy, has taught professionally for more than 40 years. Her classical
+            ballet foundations, with experience across dance, Pilates, yoga and fitness, shape every module, from
+            alignment and core strength to musicality and confident class delivery.
           </p>
         </div>
         <div className="mag-photos" style={S.photos}>
@@ -69,6 +71,7 @@ export default function Maggie() {
             </figure>
           ))}
         </div>
+        <PullQuote title="Exceeded my expectations" />
       </div>
     </section>
   );

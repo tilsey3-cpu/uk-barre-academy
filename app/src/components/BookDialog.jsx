@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { sx } from '../lib/sx.js';
-import { EMAIL, NEXT_DATE, NEXT_YEAR, PRICE, ROUTES, STRIPE_URL, TYPEFORM_URL, external } from '../site.js';
+import { COURSES, EMAIL, MAX_PLACES, PRICE, ROUTES, TYPEFORM_URL, courseById, external } from '../site.js';
 import { Close, Lock } from './Icons.jsx';
 
 const S = {
@@ -21,7 +21,9 @@ const S = {
 };
 
 // CIMSPA requires customers to accept the terms before paying, so every Book button lands here first.
-export default function BookDialog({ open, onOpenChange, opener }) {
+export default function BookDialog({ open, onOpenChange, opener, courseId }) {
+  const c = courseById(courseId);
+  const others = COURSES.filter((o) => o.id !== c.id);
   const [agreed, setAgreed] = useState(false);
   const boxRef = useRef(null);
 
@@ -52,9 +54,9 @@ export default function BookDialog({ open, onOpenChange, opener }) {
           >
             <div style={S.head}>
               <div>
-                <Dialog.Title style={S.title}>{NEXT_DATE.long}</Dialog.Title>
+                <Dialog.Title style={S.title}>{c.long}</Dialog.Title>
                 <p className="t-small" style={S.meta}>
-                  {NEXT_DATE.venue}, {NEXT_DATE.area} · {NEXT_DATE.time} · {PRICE.now} founding rate
+                  {c.venue}, {c.area} · {c.time} · {PRICE.now} · Up to {MAX_PLACES} trainees
                 </p>
               </div>
               <Dialog.Close asChild>
@@ -83,26 +85,31 @@ export default function BookDialog({ open, onOpenChange, opener }) {
                 <a href={ROUTES.privacy} {...external} style={S.link}>Privacy Policy</a>.
               </span>
             </label>
-            <a
-              href={STRIPE_URL}
-              {...external}
-              aria-disabled={!agreed}
-              tabIndex={agreed ? 0 : -1}
-              onClick={(e) => {
-                if (!agreed) e.preventDefault();
-                else onOpenChange(false);
-              }}
-              style={{ ...S.pay, opacity: agreed ? 1 : 0.35, pointerEvents: agreed ? 'auto' : 'none' }}
-            >
-              <Lock />
-              Continue to secure payment
-            </a>
+            {c.stripe ? (
+              <a
+                href={c.stripe}
+                {...external}
+                aria-disabled={!agreed}
+                tabIndex={agreed ? 0 : -1}
+                onClick={(e) => {
+                  if (!agreed) e.preventDefault();
+                  else onOpenChange(false);
+                }}
+                style={{ ...S.pay, opacity: agreed ? 1 : 0.35, pointerEvents: agreed ? 'auto' : 'none' }}
+              >
+                <Lock />
+                Continue to secure payment
+              </a>
+            ) : (
+              <a href={TYPEFORM_URL} {...external} onClick={() => onOpenChange(false)} style={S.pay}>
+                Register your interest in this date
+              </a>
+            )}
             <p style={S.note}>
               Payment is taken securely by Stripe. Questions? <a href={`mailto:${EMAIL}`} style={S.link}>{EMAIL}</a>
             </p>
             <p style={S.later}>
-              Can’t make this date? {NEXT_YEAR.title}.{' '}
-              <a href={TYPEFORM_URL} {...external} style={S.link}>{NEXT_YEAR.cta}</a>
+              Can’t make this date? Also booking: {others.map((o) => o.dayMonth).join(' and ')}.
             </p>
           </Dialog.Content>
         </Dialog.Overlay>

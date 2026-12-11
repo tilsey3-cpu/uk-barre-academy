@@ -5,6 +5,7 @@ import Hero from './Hero.jsx';
 import Film from './Film.jsx';
 import Invitation from './Invitation.jsx';
 import Maggie from './Maggie.jsx';
+import Founders2026 from './Founders2026.jsx';
 import HowItWorks from './HowItWorks.jsx';
 import Curriculum from './Curriculum.jsx';
 import WhoReceive from './WhoReceive.jsx';
@@ -32,6 +33,7 @@ export default function HomePage() {
           <Hero />
           <Film filmFullRef={filmFullRef} onUpdate={onFilmUpdate} />
           <Invitation />
+          <Founders2026 />
           <Maggie />
           <HowItWorks />
           <Curriculum />

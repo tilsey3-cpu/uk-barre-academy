@@ -1,5 +1,6 @@
 import { sx } from '../lib/sx.js';
 import { MODULES, NEXT_DATE } from '../site.js';
+import PullQuote from './PullQuote.jsx';
 import { Clock } from './Icons.jsx';
 
 const COMBINES = [
@@ -60,6 +61,9 @@ export default function Curriculum() {
             </li>
           ))}
         </ol>
+      </div>
+      <div className="w">
+        <PullQuote title="A clear, structured approach" dark />
       </div>
     </section>
   );

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { sx } from '../lib/sx.js';
 
 const STATS = [
-  { n: '6–10', l: 'participants per cohort, so everyone gets individual feedback' },
+  { n: '15', l: 'trainees at most per course, so everyone gets individual feedback' },
   { n: '1', l: 'intensive training day, in person in London' },
   { n: '8', l: 'CPD hours, independently accredited' },
   { n: '40+', l: 'years of ballet, dance, Pilates and fitness behind the method' },
@@ -70,12 +70,12 @@ export default function Invitation() {
     <section id="method" className="panel dk" style={S.section}>
       <div className="w" style={{ textAlign: 'center' }}>
         <h2 className="rv t-h2" style={S.h2}>
-          A new standard for Barre education, from day one.
+          Rooted in ballet, grounded in technique.
         </h2>
         <p className="rv t-lead" style={S.lead}>
-          UK Barre Academy is inviting a small group of qualified movement professionals to its Founding Instructor
-          Programme: classical Barre technique combined with intelligent movement, strength, alignment, musicality and
-          confident teaching practice.
+          Designed for professionals: UK Barre Academy trains qualified movement teachers to teach Barre with authentic
+          classical ballet foundations, combined with intelligent strength, alignment, musicality and confident teaching
+          practice.
         </p>
         <div ref={statsRef} className="stats rv" style={S.stats}>
           {STATS.map((s, i) => (
@@ -86,7 +86,7 @@ export default function Invitation() {
           ))}
         </div>
         <div className="rv" style={S.ctas}>
-          <a className="btn" href="#dates" style={S.primary}>Become a Founding Instructor →</a>
+          <a className="btn" href="#dates" style={S.primary}>View 2027 dates →</a>
           <a className="btn ghost" href="#how" style={S.ghost}>How it works</a>
         </div>
       </div>

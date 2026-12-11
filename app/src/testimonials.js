@@ -38,4 +38,4 @@ export const TESTIMONIALS = [
   },
 ];
 
-export const REVIEW_CAPTION = '(Founding cohort instructor)';
+export const REVIEW_CAPTION = '(UBA Founders programme trainee)';

@@ -6,22 +6,22 @@ const IMG = sx(`display: block; width: 100%; aspect-ratio: 16 / 10; max-height: 
 
 const STEPS = [
   {
-    title: 'Register your interest',
-    desc: 'Tell us about your teaching background, qualifications and the date that works for you.',
+    title: 'Book your date',
+    desc: 'Choose February, April or June. We ask about your teaching background and qualifications before the day.',
     img: 'barre-instructor-trainee-london-studio',
     alt: 'A trainee at the barre between exercises',
     pos: '50% 25%',
   },
   {
     title: 'Train for one intensive day',
-    desc: 'Eight modules, eight hours, delivered in person by Maggie Paterson in a professional London studio.',
+    desc: 'Eight modules, eight hours, taught in person in a professional London dance studio, with up to 15 trainees.',
     img: 'barre-instructor-training-studio-sequence',
     alt: 'Trainees moving through a sequence across the studio',
     pos: '50% 30%',
   },
   {
     title: 'Assess, certify, teach',
-    desc: 'Practise for up to three months, submit your video assessment, then certify as a Founding Instructor.',
+    desc: 'Practise with the manual and online resources for up to three months, submit your video assessment, then certify.',
     img: 'barre-instructor-training-london-trainees',
     alt: 'Trainees laughing together along the barre',
     pos: '55% 22%',
@@ -45,7 +45,7 @@ export default function HowItWorks() {
       <div className="w">
         <div className="split">
           <div style={{ maxWidth: 640 }}>
-            <h2 className="rv t-h2" style={{ margin: 0 }}>From application to Founding Instructor.</h2>
+            <h2 className="rv t-h2" style={{ margin: 0 }}>From booking to certified instructor.</h2>
           </div>
           <p className="rv t-body" style={S.intro}>
             Three steps, one day in the studio, and up to three months to practise before your assessment.

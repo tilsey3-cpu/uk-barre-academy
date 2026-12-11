@@ -2,7 +2,6 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { sx } from '../lib/sx.js';
 import { REVIEW_CAPTION, TESTIMONIALS } from '../testimonials.js';
 import Picture from './Picture.jsx';
-import CompletedCohorts from './CompletedCohorts.jsx';
 import { Close, QuoteMark } from './Icons.jsx';
 
 const TONES = {
@@ -85,7 +84,7 @@ export default function Reviews() {
       <Dialog.Root>
         <div className="w split" style={S.head}>
           <div>
-            <h2 className="rv t-h2" style={{ margin: 0 }}>Founding cohort reviews</h2>
+            <h2 className="rv t-h2" style={{ margin: 0 }}>What our trainees say</h2>
           </div>
           <Dialog.Trigger asChild>
             <button type="button" className="btn ghost rv" style={S.allBtn}>Read all reviews →</button>
@@ -115,14 +114,13 @@ export default function Reviews() {
           </div>
         </div>
 
-        <CompletedCohorts />
 
         <Dialog.Portal>
           <Dialog.Overlay className="u" style={S.overlay}>
             <Dialog.Content aria-describedby={undefined} style={S.panel}>
               <div style={S.panelHead}>
                 <Dialog.Title asChild>
-                  <p className="t-h3" style={{ margin: 0 }}>Founding cohort reviews</p>
+                  <p className="t-h3" style={{ margin: 0 }}>What our trainees say</p>
                 </Dialog.Title>
                 <Dialog.Close asChild>
                   <button type="button" aria-label="Close reviews" style={S.close}><Close size={16} /></button>

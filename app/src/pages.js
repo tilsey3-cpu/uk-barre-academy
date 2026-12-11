@@ -1,4 +1,4 @@
-import { NEXT_DATE, NEXT_YEAR, PRICE, SOLD_OUT } from './site.js';
+import { COURSES, PRICE } from './site.js';
 import { POLICIES, POLICY_ORDER } from './policies.js';
 import { VIDEOS_SLUG } from './videos.js';
 
@@ -8,8 +8,14 @@ export const PAGES = {
     file: 'index.html',
     path: '/',
     // Google shows about 60 characters of a title and 155 of a description.
-    title: 'UK Barre Academy | Barre Instructor Certification, London',
-    description: `One-day, CPD-accredited Barre instructor certification in London with Maggie Paterson. ${SOLD_OUT ? `${NEXT_DATE.dayMonth} cohort sold out, join the waitlist.` : `Next cohort ${NEXT_DATE.dayMonth}, ${PRICE.now}.`} Register your interest in ${NEXT_YEAR.year} dates.`,
+    title: 'UK Barre Academy | Raising the Standard of Barre Education',
+    description: `CPD-accredited Barre instructor training in London, rooted in ballet. 2027 dates: ${COURSES.map((c) => c.dayMonth).join(', ')}. ${PRICE.now}, booking now.`,
+  },
+  masterclass: {
+    file: 'masterclass.html',
+    path: '/masterclass',
+    title: 'Free Online Barre Masterclass | UK Barre Academy',
+    description: 'A free online Barre masterclass with Maggie Paterson, introducing the UBA Method to movement professionals. Register for your place.',
   },
   ...Object.fromEntries(
     POLICY_ORDER.map((slug) => [

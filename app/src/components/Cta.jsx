@@ -1,5 +1,5 @@
 import { sx } from '../lib/sx.js';
-import { NEXT_DATE, NEXT_YEAR, PRICE, SOLD_OUT, TYPEFORM_URL, external } from '../site.js';
+import { COURSES, NEXT_DATE, PRICE, ROUTES } from '../site.js';
 import Picture from './Picture.jsx';
 import BookLink from './BookLink.jsx';
 
@@ -23,15 +23,16 @@ export default function Cta() {
       <div style={S.shade} />
       <div className="w split" style={S.inner}>
         <div style={{ maxWidth: 760 }}>
-          <h2 className="rv cta-h" style={S.h2}>Reserve your place in the founding cohort.</h2>
+          <h2 className="rv cta-h" style={S.h2}>Reserve your place for 2027.</h2>
         </div>
         <div className="rv" style={S.side}>
           <p className="t-body" style={S.body}>
-            {NEXT_DATE.medium} · {NEXT_DATE.venue}, {NEXT_DATE.area}. {SOLD_OUT ? 'Sold out. Join the waitlist to hear if a place opens up.' : 'Complete your booking securely online.'}
+            {NEXT_DATE.medium} · {NEXT_DATE.venue}, {NEXT_DATE.area}. Up to 15 trainees, {PRICE.now}. Complete your booking securely online.
           </p>
-          <BookLink style={S.book}>{SOLD_OUT ? 'Join the waitlist →' : `Secure your place · ${PRICE.now} →`}</BookLink>
+          <BookLink style={S.book}>{`Book ${NEXT_DATE.month} · ${PRICE.now} →`}</BookLink>
           <p style={S.soon}>
-            {NEXT_YEAR.title}. <a href={TYPEFORM_URL} {...external} style={S.soonLink}>{NEXT_YEAR.cta}</a>
+            Also booking {COURSES.filter((c) => c.id !== NEXT_DATE.id).map((c) => c.dayMonth).join(' and ')}.{' '}
+            <a href="#dates" style={S.soonLink}>See all 2027 dates</a>
           </p>
         </div>
       </div>
