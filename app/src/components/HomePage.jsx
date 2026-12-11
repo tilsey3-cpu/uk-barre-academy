@@ -33,13 +33,13 @@ export default function HomePage() {
           <Hero />
           <Film filmFullRef={filmFullRef} onUpdate={onFilmUpdate} />
           <Invitation />
-          <Founders2026 />
           <Maggie />
           <HowItWorks />
           <Curriculum />
           <WhoReceive />
-          <Reviews />
           <DatesFee />
+          <Founders2026 />
+          <Reviews />
           <Faq />
           <Cta />
         </main>

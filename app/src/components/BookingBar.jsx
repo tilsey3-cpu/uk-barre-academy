@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { sx } from '../lib/sx.js';
-import { NEXT_DATE, PRICE } from '../site.js';
+import { COURSES, PRICE } from '../site.js';
 import BookLink from './BookLink.jsx';
 
 const S = {
@@ -35,18 +35,18 @@ export default function BookingBar({ filmFullRef, updateRef }) {
   }, [filmFullRef, updateRef]);
 
   return (
-    <div ref={ref} data-bar="" role="region" aria-label="Book the next date" style={S.wrap}>
+    <div ref={ref} data-bar="" role="region" aria-label="Book a 2027 date" style={S.wrap}>
       <div className="dk" style={S.bar}>
         <span className="t-small" style={S.info}>
           <span aria-hidden="true" style={S.dot} />
           <span className="bar-l" style={S.text}>
-            <b style={S.b}>{NEXT_DATE.medium}</b> · {NEXT_DATE.venue}, {NEXT_DATE.area} · {PRICE.now}
+            <b style={S.b}>2027 dates</b> · {COURSES.map((c) => c.dayMonth).join(' · ')} · {PRICE.now}
           </span>
           <span className="bar-s" style={S.text}>
-            <b style={S.b}>{NEXT_DATE.short}</b> · {PRICE.now}
+            <b style={S.b}>2027</b> · {COURSES.map((c) => c.short.replace(/^\w+ /, '')).join(', ')}
           </span>
         </span>
-        <BookLink style={S.book}>Book now →</BookLink>
+        <BookLink style={S.book}>Choose a date →</BookLink>
       </div>
     </div>
   );

@@ -19,6 +19,7 @@ export const COURSES = [
   {
     id: 'feb-2027',
     long: 'Saturday 6 February 2027',
+    weekday: 'Saturday',
     medium: 'Saturday 6 February',
     dayMonth: '6 February',
     short: 'Sat 6 Feb',
@@ -30,10 +31,14 @@ export const COURSES = [
     endISO: '2027-02-06T18:30:00+00:00',
     stripe: '',
     focus: true,
+    photo: 'barre-instructor-course-trainees-at-the-barre',
+    alt: 'Trainees smiling along the barre',
+    pos: '55% 30%',
   },
   {
     id: 'apr-2027',
     long: 'Sunday 18 April 2027',
+    weekday: 'Sunday',
     medium: 'Sunday 18 April',
     dayMonth: '18 April',
     short: 'Sun 18 Apr',
@@ -44,10 +49,14 @@ export const COURSES = [
     startISO: '2027-04-18T09:30:00+01:00',
     endISO: '2027-04-18T18:30:00+01:00',
     stripe: '',
+    photo: 'barre-instructor-training-studio-sequence',
+    alt: 'Trainees moving through a sequence across the studio',
+    pos: '50% 35%',
   },
   {
     id: 'jun-2027',
     long: 'Saturday 5 June 2027',
+    weekday: 'Saturday',
     medium: 'Saturday 5 June',
     dayMonth: '5 June',
     short: 'Sat 5 Jun',
@@ -58,6 +67,9 @@ export const COURSES = [
     startISO: '2027-06-05T09:30:00+01:00',
     endISO: '2027-06-05T18:30:00+01:00',
     stripe: '',
+    photo: 'barre-instructor-training-standing-splits',
+    alt: 'Two trainees holding standing splits at the barre',
+    pos: '40% 45%',
   },
 ];
 
@@ -88,7 +100,7 @@ export const FOUNDERS_2026 = [
   { date: 'Founders training day 1', venue: 'Venue to confirm', photo: 'uk-barre-academy-founding-cohort-group', alt: 'The first UK Barre Academy Founders cohort celebrating in the studio', pos: '50% 40%' },
   { date: 'Sunday 4 October 2026', venue: 'BASE Dance Studios, Vauxhall', photo: 'uk-barre-academy-cohort-celebrating-london', alt: 'The October Founders cohort celebrating outside the studio', pos: '50% 35%' },
   { date: 'Sunday 25 October 2026', venue: 'City Academy, Clerkenwell', photo: 'uk-barre-academy-founding-instructors-course-completed', alt: 'Founders cohort at the barre holding a UBA Certificate of Completion', pos: '50% 40%' },
-  { date: 'Saturday 5 December 2026', venue: 'The Manor, Finsbury Park', photo: 'barre-instructor-course-trainees-at-the-barre', alt: 'Trainees smiling along the barre at a UK Barre Academy training day', pos: '50% 30%' },
+  { date: 'Saturday 5 December 2026', venue: 'The Manor, Finsbury Park', photo: 'barre-certification-training-mirror-studio', alt: 'Trainees facing the mirror at the barre during a UK Barre Academy training day', pos: '50% 55%' },
 ];
 
 // CIMSPA (confirmed by CIMSPA, October 2026): UBA is a CIMSPA Education Partner. The Barre course itself is

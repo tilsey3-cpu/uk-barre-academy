@@ -1,12 +1,19 @@
-import { NEXT_DATE, TYPEFORM_URL, courseById, external } from '../site.js';
+import { TYPEFORM_URL, courseById, external } from '../site.js';
 import { useSite } from './Site.jsx';
 
-// Every Book button opens the "Before you book" terms step for its date (`course` is a COURSES id; default:
-// the focus date). The href is the no-JavaScript fallback: that date's Stripe link, or the interest form
-// while the link is not yet set.
+// With a `course` (a COURSES id), opens the "Before you book" terms step for that date; the href is the
+// no-JavaScript fallback (that date's Stripe link, or the interest form while it is not set).
+// Without one, it is a general Book button: it goes to the 2027 dates so people choose their date.
 export default function BookLink({ course, className = 'btn', style, children }) {
-  const { openBook } = useSite();
-  const c = course ? courseById(course) : NEXT_DATE;
+  const { openBook, home, setMenuOpen } = useSite();
+  if (!course) {
+    return (
+      <a className={className} href={`${home}#dates`} onClick={() => setMenuOpen(false)} style={style}>
+        {children}
+      </a>
+    );
+  }
+  const c = courseById(course);
   return (
     <a
       className={className}

@@ -1,5 +1,5 @@
 import { sx } from '../lib/sx.js';
-import { COURSES, NEXT_DATE, PRICE, ROUTES } from '../site.js';
+import { COURSES, PRICE, TYPEFORM_URL, external } from '../site.js';
 import Picture from './Picture.jsx';
 import BookLink from './BookLink.jsx';
 
@@ -27,12 +27,11 @@ export default function Cta() {
         </div>
         <div className="rv" style={S.side}>
           <p className="t-body" style={S.body}>
-            {NEXT_DATE.medium} · {NEXT_DATE.venue}, {NEXT_DATE.area}. Up to 15 trainees, {PRICE.now}. Complete your booking securely online.
+            {COURSES.map((c) => `${c.dayMonth}, ${c.area}`).join(' · ')}. Up to 15 trainees, {PRICE.now}.
           </p>
-          <BookLink style={S.book}>{`Book ${NEXT_DATE.month} · ${PRICE.now} →`}</BookLink>
+          <BookLink style={S.book}>Choose your date →</BookLink>
           <p style={S.soon}>
-            Also booking {COURSES.filter((c) => c.id !== NEXT_DATE.id).map((c) => c.dayMonth).join(' and ')}.{' '}
-            <a href="#dates" style={S.soonLink}>See all 2027 dates</a>
+            Not ready to book? <a href={TYPEFORM_URL} {...external} style={S.soonLink}>Register your interest</a>
           </p>
         </div>
       </div>

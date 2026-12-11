@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { asset } from '../asset.js';
 import { sx } from '../lib/sx.js';
-import { CAMPAIGN, COURSES, MAX_PLACES, NEXT_DATE, PRICE, TRAINED } from '../site.js';
+import { CAMPAIGN, COURSES, NEXT_DATE, PRICE, TRAINED } from '../site.js';
 import Picture from './Picture.jsx';
 import BookLink from './BookLink.jsx';
 import { CimspaLogo, CpdBadge } from './Accreditation.jsx';
@@ -15,15 +15,21 @@ const S = {
   h1: sx('margin: 0; max-width: 900px;'),
   marks: sx('margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; animation-delay: .75s;'),
   lead: sx('margin: 18px 0 0; max-width: 460px; color: rgba(255,255,255,0.9); animation-delay: .65s;'),
-  card: sx('display: block; text-decoration: none; color: var(--paper); padding: 20px; border-radius: 18px; background: var(--warm); border: 1px solid rgba(255,255,255,0.14);'),
+  card: sx('display: block; color: var(--paper); padding: 20px; border-radius: 18px; background: var(--warm); border: 1px solid rgba(255,255,255,0.14);'),
   cardTop: sx('display: flex; justify-content: space-between; align-items: center; gap: 10px;'),
   cardLabel: sx('color: rgba(255,255,255,0.75);'),
   badge: sx('display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 9999px; background: var(--cream); color: var(--ink); font-size: 13px; line-height: 18px; font-weight: 500;'),
   dot: sx('width: 6px; height: 6px; border-radius: 9999px; background: var(--success);'),
-  date: sx('display: block; margin-top: 12px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.1; letter-spacing: -0.03em;'),
+  dates: sx('margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column;'),
+  row: sx('display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.12); color: var(--paper); text-decoration: none;'),
+  rowDay: sx('flex: 0 0 44px; font-size: 32px; line-height: 1; font-weight: 300; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;'),
+  rowText: sx('flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0;'),
+  rowMonth: sx('font-size: 16px; line-height: 1.2; font-weight: 500;'),
+  rowVenue: sx('font-size: 13px; line-height: 1.3; color: rgba(255,255,255,0.72);'),
+  rowArrow: sx('flex: 0 0 auto; font-size: 15px; color: rgba(255,255,255,0.8);'),
   meta: sx('display: block; margin-top: 6px; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.8);'),
   now: sx('font-weight: 600; color: var(--paper);'),
-  cta: sx('display: flex; justify-content: center; align-items: center; margin-top: 16px; min-height: 44px; border-radius: 9999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 500;'),
+  cta: sx('text-decoration: none; display: flex; justify-content: center; align-items: center; margin-top: 16px; min-height: 44px; border-radius: 9999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 500;'),
   next: sx('margin-top: 10px; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; border-radius: 18px; background: var(--warm); border: 1px solid rgba(255,255,255,0.14); color: var(--paper); text-decoration: none;'),
   nextText: sx('display: flex; flex-direction: column; gap: 2px; min-width: 0;'),
   nextTitle: sx('font-size: 17px; line-height: 1.25; letter-spacing: -0.01em;'),
@@ -83,28 +89,30 @@ export default function Hero() {
             </div>
           </div>
           <div className="rise hero-card" style={{ animationDelay: '.8s' }}>
-          <BookLink className="btn hc" style={S.card}>
+          <div className="hc" style={S.card}>
             <span style={S.cardTop}>
-              <span className="t-label" style={S.cardLabel}>Next course</span>
+              <span className="t-label" style={S.cardLabel}>2027 training dates</span>
               <span style={S.badge}><span aria-hidden="true" style={S.dot} />Booking now</span>
             </span>
-            <span className="hc-date" style={S.date}>{NEXT_DATE.long}</span>
+            <ul style={S.dates}>
+              {COURSES.map((c) => (
+                <li key={c.id}>
+                  <BookLink course={c.id} className="btn hc-row" style={S.row}>
+                    <span style={S.rowDay}>{c.dayMonth.split(' ')[0]}</span>
+                    <span style={S.rowText}>
+                      <span style={S.rowMonth}>{c.month}</span>
+                      <span style={S.rowVenue}>{c.area}</span>
+                    </span>
+                    <span aria-hidden="true" style={S.rowArrow}>→</span>
+                  </BookLink>
+                </li>
+              ))}
+            </ul>
             <span style={S.meta}>
-              {NEXT_DATE.venue}, {NEXT_DATE.area} · <span style={{ whiteSpace: 'nowrap' }}>{NEXT_DATE.time}</span>
-              <br />
-              Up to {MAX_PLACES} trainees · <b style={S.now}>{PRICE.now}</b>
+              One-day intensive · {NEXT_DATE.time} · <b style={S.now}>{PRICE.now}</b>
             </span>
-            <span className="hc-cta" style={S.cta}>Book {NEXT_DATE.month} →</span>
-          </BookLink>
-          <a className="btn hc-next" href="#dates" style={S.next}>
-            <span style={S.nextText}>
-              <span className="hc-next-title" style={S.nextTitle}>Also booking in 2027</span>
-              <span className="hc-next-sub" style={S.nextSub}>
-                {COURSES.filter((c) => c.id !== NEXT_DATE.id).map((c) => `${c.dayMonth}, ${c.area}`).join(' · ')}
-              </span>
-            </span>
-            <span className="hc-next-cta" style={S.nextCta}>See all dates →</span>
-          </a>
+            <a className="btn hc-cta" href="#dates" style={S.cta}>See the 2027 dates →</a>
+          </div>
           </div>
         </div>
       </div>

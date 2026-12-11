@@ -52,6 +52,13 @@ img,video{max-width:100%}
 .hist-row{flex-wrap:wrap}
 .plan-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .book{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.hc-row span[aria-hidden]{transition:transform .3s var(--ease)}
+.hc-row:hover span[aria-hidden]{transform:translateX(3px)}
+.season{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.season > li{min-width:0}
+.fee-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 48px;align-items:start}
+.fee-ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding-top:6px !important}
+@media (max-width:760px){.season{grid-template-columns:1fr}.fee-band{grid-template-columns:1fr}.fee-ticks{grid-template-columns:1fr}}
 .fdr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media (max-width:1080px){.fdr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.fdr{grid-template-columns:1fr}}
@@ -135,7 +142,14 @@ img,video{max-width:100%}
   .boxes{grid-template-columns:1fr}
   .book{grid-template-columns:1fr}
   .plan-cols{grid-template-columns:1fr}
-  .fdr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .hc-row span[aria-hidden]{transition:transform .3s var(--ease)}
+.hc-row:hover span[aria-hidden]{transform:translateX(3px)}
+.season{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.season > li{min-width:0}
+.fee-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 48px;align-items:start}
+.fee-ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding-top:6px !important}
+@media (max-width:760px){.season{grid-template-columns:1fr}.fee-band{grid-template-columns:1fr}.fee-ticks{grid-template-columns:1fr}}
+.fdr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media (max-width:1080px){.fdr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.fdr{grid-template-columns:1fr}}
 .done{grid-template-columns:1fr}

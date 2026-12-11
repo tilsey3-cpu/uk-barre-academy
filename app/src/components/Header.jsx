@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { asset } from '../asset.js';
 import { sx } from '../lib/sx.js';
-import { NAV, NEXT_DATE, ROUTES } from '../site.js';
+import { NAV, ROUTES } from '../site.js';
 import BookLink from './BookLink.jsx';
 import { useSite } from './Site.jsx';
 import { Menu } from './Icons.jsx';
@@ -52,7 +52,7 @@ export default function Header({ floating = false, filmFullRef, updateRef }) {
           {NAV.map((n) => (
             <a key={n.href} href={home + n.href} style={S.link}>{n.label}</a>
           ))}
-          <BookLink style={S.book}>{`Book ${NEXT_DATE.dayMonth} →`}</BookLink>
+          <BookLink style={S.book}>Book 2027 →</BookLink>
         </nav>
         <div className="nav-m" style={S.compact}>
           <BookLink style={S.compactBook}>Book</BookLink>

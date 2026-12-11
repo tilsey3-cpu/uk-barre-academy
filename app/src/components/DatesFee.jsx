@@ -2,10 +2,9 @@ import { sx } from '../lib/sx.js';
 import { COURSES, LATER_2027, MAX_PLACES, NEXT_DATE, PRICE, ROUTES, TYPEFORM_URL, external } from '../site.js';
 import Picture from './Picture.jsx';
 import BookLink from './BookLink.jsx';
-import PullQuote from './PullQuote.jsx';
 import { Check } from './Icons.jsx';
 
-const FEE_INCLUDES = [
+const INCLUDES = [
   'Eight hours of practical, in-person training',
   'The eight-module UBA Method',
   'Comprehensive training manual',
@@ -14,134 +13,144 @@ const FEE_INCLUDES = [
   'Independent CPD accreditation',
 ];
 
+const GRADE = 'filter: saturate(0.82) contrast(1.05) sepia(0.07);';
+
 const S = {
-  section: sx('background: var(--paper);'),
-  head: sx('margin-bottom: clamp(28px, 5vh, 44px);'),
-  intro: sx('margin: 0; color: var(--muted);'),
-  hist: sx('margin: 0 0 16px; padding: 0; list-style: none;'),
-  histRow: sx('display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: 14px;'),
-  histPast: sx('background: var(--cream); color: var(--ink);'),
-  histOpen: sx('background: var(--ink); color: var(--paper);'),
-  histRight: sx('flex: 0 0 auto; display: flex; align-items: center; gap: 10px;'),
-  rowBook: sx('display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 9999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;'),
-  rowBookDark: sx('background: var(--paper); color: var(--ink);'),
-  rowBookLight: sx('background: var(--ink); color: var(--paper);'),
-  histLater: sx('background: transparent; color: var(--ink); border: 1px dashed var(--line); border-width: 1px;'),
-  histLink: sx('color: var(--ink); font-size: 14px; font-weight: 500; white-space: nowrap; text-underline-offset: 4px;'),
-  histText: sx('display: flex; flex-direction: column; gap: 2px; min-width: 0;'),
-  histDate: sx('font-size: 15px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em;'),
-  histNote: sx('font-size: 12px; line-height: 1.4; opacity: .7;'),
-  histTag: sx('flex: 0 0 auto; font-size: 13px; line-height: 18px; font-weight: 500; padding: 6px 12px; border-radius: 9999px;'),
-  photoCard: sx('position: relative; border-radius: 16px; background: var(--ink); color: var(--paper); min-height: clamp(380px, 52vh, 480px); display: flex;'),
-  photo: sx('position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 25%; filter: saturate(0.8) contrast(1.05) brightness(0.99) sepia(0.08);'),
-  photoShade: sx('position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,13,11,0.86) 0%, rgba(14,13,11,0.5) 55%, rgba(14,13,11,0.1) 100%);'),
-  photoBody: sx('position: relative; width: 100%; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px;'),
-  badge: sx('align-self: flex-start; padding: 8px 14px; border-radius: 9999px; background: var(--cream); color: var(--ink);'),
-  date: sx('font-size: clamp(30px, 3.4vw, 48px); line-height: 1.02; letter-spacing: -0.035em;'),
-  where: sx('margin: 14px 0 0; color: rgba(255,255,255,0.85);'),
-  btns: sx('margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px;'),
-  book: sx('display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 9999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none;'),
-  interest: sx('display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.5); color: var(--paper); font-size: 14px; font-weight: 500; text-decoration: none;'),
-  agreeNote: sx('margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.7);'),
-  agreeLink: sx('color: var(--paper);'),
-  fee: sx('border-radius: 16px; border: 1px solid var(--ink); padding: clamp(22px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 18px;'),
-  feeTop: sx('display: flex; justify-content: space-between; align-items: center; gap: 12px;'),
-  feePill: sx('padding: 8px 14px; border-radius: 9999px; background: var(--ink); color: var(--paper);'),
-  feeKind: sx('font-size: 13px; color: var(--muted);'),
-  price: sx('margin-top: 10px; display: flex; align-items: baseline; gap: 12px;'),
-  list: sx('margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;'),
+  section: sx('background: var(--ink); color: var(--paper);'),
+  head: sx('margin-bottom: clamp(32px, 5vh, 52px); align-items: flex-end;'),
+  intro: sx('margin: 14px 0 0; max-width: 520px; color: rgba(255,255,255,0.78);'),
+  headSide: sx('display: flex; flex-direction: column; align-items: flex-start; gap: 12px;'),
+  interest: sx('display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.45); color: var(--paper); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;'),
+  interestNote: sx('margin: 0; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,0.65); max-width: 260px;'),
+  list: sx('margin: 0; padding: 0; list-style: none;'),
+  card: sx('position: relative; height: 100%; border-radius: 16px; overflow: hidden; background: var(--warm); display: flex; flex-direction: column;'),
+  media: sx('position: relative; aspect-ratio: 4 / 4.6; overflow: hidden;'),
+  photo: sx(`position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; ${GRADE}`),
+  scrim: sx('position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,13,11,0.55) 0%, rgba(14,13,11,0) 34%, rgba(14,13,11,0) 52%, rgba(14,13,11,0.82) 100%);'),
+  top: sx('position: absolute; left: 18px; right: 18px; top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;'),
+  pill: sx('display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 9999px; background: var(--cream); color: var(--ink); font-size: 13px; line-height: 18px; font-weight: 500;'),
+  pillDark: sx('padding: 5px 11px; border-radius: 9999px; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 18px; font-weight: 500;'),
+  dot: sx('width: 6px; height: 6px; border-radius: 9999px; background: var(--success);'),
+  when: sx('position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; align-items: flex-end; gap: 14px;'),
+  day: sx('font-size: clamp(72px, 7.4vw, 112px); line-height: .8; font-weight: 300; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;'),
+  month: sx('display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px;'),
+  monthName: sx('font-size: clamp(22px, 2vw, 28px); line-height: 1; letter-spacing: -0.03em;'),
+  weekday: sx('font-size: 14px; line-height: 1.3; color: rgba(255,255,255,0.78);'),
+  body: sx('flex: 1; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 16px;'),
+  venue: sx('margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em;'),
+  area: sx('margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.72);'),
+  facts: sx('margin: 0; padding: 12px 0 0; border-top: 1px solid rgba(255,255,255,0.14); display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,0.78);'),
+  price: sx('color: var(--paper); font-weight: 600;'),
+  book: sx('margin-top: auto; display: flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 9999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none;'),
+  band: sx('margin-top: 16px; border-radius: 16px; background: var(--cream); color: var(--ink); padding: clamp(22px, 2.6vw, 36px);'),
+  bandHead: sx('display: flex; flex-direction: column; gap: 6px;'),
+  bandPrice: sx('display: flex; align-items: baseline; gap: 12px;'),
+  bandSub: sx('margin: 0; color: var(--muted);'),
+  ticks: sx('margin: 0; padding: 0; list-style: none;'),
   li: sx('display: flex; gap: 10px; align-items: flex-start;'),
   tick: sx('flex: 0 0 auto; margin-top: 2px;'),
-  read: sx('margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--muted);'),
-  readLink: sx('color: var(--ink);'),
-  small: sx('margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted);'),
+  bandFoot: sx('margin: clamp(18px, 2vw, 24px) 0 0; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 13px; line-height: 1.5; color: var(--muted);'),
+  link: sx('color: var(--ink);'),
+  later: sx('margin-top: 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.18); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;'),
+  laterT: sx('margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em;'),
+  laterD: sx('margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.72);'),
+  laterLink: sx('color: var(--paper); font-size: 14px; font-weight: 500; text-underline-offset: 4px; white-space: nowrap;'),
 };
 
+const dayOf = (c) => c.dayMonth.split(' ')[0];
+
+// The 2027 season: three equal one-day intensives, each with its own Book button (its own terms step and
+// Stripe link), one shared fee band, the autumn date still to be confirmed, and the interest form.
 export default function DatesFee() {
   return (
-    <section id="dates" className="panel" style={S.section}>
+    <section id="dates" className="panel dk" style={S.section}>
       <div className="w">
         <div className="split" style={S.head}>
-          <div style={{ maxWidth: 640 }}>
-            <h2 className="rv t-h2" style={{ margin: 0 }}>2027 dates &amp; fee</h2>
-          </div>
-          <p className="rv t-body" style={S.intro}>
-            <span className="line">One intensive day, {NEXT_DATE.time}, up to {MAX_PLACES} trainees per course.</span>{' '}
-            <span className="line">Full arrival details are shared ahead of your training day.</span>
-          </p>
-        </div>
-        <ol className="hist rv" aria-label="2027 course dates" style={S.hist}>
-          {COURSES.map((c) => {
-            const lead = c.id === NEXT_DATE.id;
-            return (
-              <li key={c.id} className="hist-row" style={{ ...S.histRow, ...(lead ? S.histOpen : S.histPast) }}>
-                <span style={S.histText}>
-                  <span style={S.histDate}>{c.long}</span>
-                  <span style={S.histNote}>{c.venue}, {c.area}</span>
-                </span>
-                <span style={S.histRight}>
-                  <span className="hist-tag" style={{ ...S.histTag, ...(lead ? S.histPast : S.histOpen) }}>{lead ? 'Next course' : 'Booking now'}</span>
-                  <BookLink course={c.id} style={{ ...S.rowBook, ...(lead ? S.rowBookDark : S.rowBookLight) }}>Book →</BookLink>
-                </span>
-              </li>
-            );
-          })}
-          <li className="hist-row" style={{ ...S.histRow, ...S.histLater }}>
-            <span style={S.histText}>
-              <span style={S.histDate}>{LATER_2027.title}</span>
-              <span style={{ ...S.histNote, opacity: 1, color: 'var(--muted)' }}>{LATER_2027.detail}</span>
-            </span>
-            <a href={TYPEFORM_URL} {...external} style={S.histLink}>{LATER_2027.cta}</a>
-          </li>
-        </ol>
-        <div className="book">
-          <div className="rv dk zoom" style={S.photoCard}>
-            <Picture name="barre-instructor-course-trainees-at-the-barre" alt="Trainees smiling along the barre" sizes="(max-width: 1080px) 100vw, 760px" style={S.photo} />
-            <div style={S.photoShade} />
-            <div style={S.photoBody}>
-              <span className="t-label" style={S.badge}>Next course · Booking now</span>
-              <div style={{ maxWidth: 460 }}>
-                <div style={S.date}>{NEXT_DATE.long}</div>
-                <p className="t-body" style={S.where}>
-                  {NEXT_DATE.venue}, {NEXT_DATE.area}, London · <span style={{ whiteSpace: 'nowrap' }}>{NEXT_DATE.time}</span>
-                </p>
-                <div style={S.btns}>
-                  <BookLink style={S.book}>Book this date →</BookLink>
-                  <a className="btn ghost" href={ROUTES.masterclass} style={S.interest}>Free masterclass</a>
-                </div>
-                <p style={S.agreeNote}>
-                  By booking you agree to our <a href={ROUTES.terms} style={S.agreeLink}>Terms &amp; Conditions</a>.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="rv" style={S.fee}>
-            <div style={S.feeTop}>
-              <span className="t-label" style={S.feePill}>2027 course fee</span>
-              <span style={S.feeKind}>One-off enrolment</span>
-            </div>
-            <div>
-              <p className="t-h3" style={{ margin: 0 }}>UBA Instructor Training Course</p>
-              <div style={S.price}>
-                <span className="t-stat">{PRICE.now}</span>
-              </div>
-            </div>
-            <ul style={S.list}>
-              {FEE_INCLUDES.map((item) => (
-                <li key={item} className="t-small" style={S.li}>
-                  <Check size={17} color="var(--success)" style={S.tick} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p style={S.read}>
-              Please read our <a href={ROUTES.terms} style={S.readLink}>Terms &amp; Conditions</a> (including cancellations
-              and refunds) before booking.
+          <div style={{ maxWidth: 680 }}>
+            <h2 className="rv t-h2" style={{ margin: 0 }}>Train with us in 2027.</h2>
+            <p className="rv t-body" style={S.intro}>
+              Three one-day intensives in London dance studios, {NEXT_DATE.time}. Up to {MAX_PLACES} trainees on each
+              date, {PRICE.now}.
             </p>
-            <p style={S.small}>No compulsory annual membership, licence or per-class fees.</p>
+          </div>
+          <div className="rv" style={S.headSide}>
+            <a className="btn ghost" href={TYPEFORM_URL} {...external} style={S.interest}>Register your interest</a>
+            <p style={S.interestNote}>Not ready to book? Leave your details and we’ll keep you updated.</p>
           </div>
         </div>
-        <PullQuote title="The value of a small group" />
+
+        <ol className="season" style={S.list} aria-label="2027 training dates">
+          {COURSES.map((c) => (
+            <li key={c.id} className="rv">
+              <article className="lift" style={S.card} aria-label={`${c.long}, ${c.venue}, ${c.area}`}>
+                <div className="zoom" style={S.media}>
+                  <Picture
+                    name={c.photo}
+                    alt={c.alt}
+                    sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1080px) calc(50vw - 48px), 400px"
+                    style={{ ...S.photo, objectPosition: c.pos }}
+                  />
+                  <div style={S.scrim} />
+                  <div style={S.top}>
+                    <span style={S.pill}><span aria-hidden="true" style={S.dot} />Booking now</span>
+                    {c.id === NEXT_DATE.id ? <span style={S.pillDark}>Next course</span> : null}
+                  </div>
+                  <div style={S.when} aria-hidden="true">
+                    <span style={S.day}>{dayOf(c)}</span>
+                    <span style={S.month}>
+                      <span style={S.monthName}>{c.month}</span>
+                      <span style={S.weekday}>{c.weekday} 2027</span>
+                    </span>
+                  </div>
+                </div>
+                <div style={S.body}>
+                  <div>
+                    <h3 style={S.venue}>{c.venue}</h3>
+                    <p style={S.area}>{c.area}, London</p>
+                  </div>
+                  <p style={S.facts}>
+                    <span>{c.time} · Up to {MAX_PLACES}</span>
+                    <span style={S.price}>{PRICE.now}</span>
+                  </p>
+                  <BookLink course={c.id} style={S.book}>Book {c.dayMonth} →</BookLink>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+
+        <div className="rv" style={S.later}>
+          <div>
+            <p style={S.laterT}>{LATER_2027.title}</p>
+            <p style={S.laterD}>{LATER_2027.detail}</p>
+          </div>
+          <a href={TYPEFORM_URL} {...external} style={S.laterLink}>{LATER_2027.cta} →</a>
+        </div>
+
+        <div className="rv fee-band" style={S.band}>
+          <div style={S.bandHead}>
+            <p className="t-h3" style={{ margin: 0 }}>Every date includes</p>
+            <div style={S.bandPrice}>
+              <span className="t-stat">{PRICE.now}</span>
+            </div>
+            <p className="t-small" style={S.bandSub}>Course fee, a one-off enrolment. No compulsory annual membership, licence or per-class fees.</p>
+          </div>
+          <ul className="fee-ticks" style={S.ticks}>
+            {INCLUDES.map((item) => (
+              <li key={item} className="t-small" style={S.li}>
+                <Check size={17} color="var(--success)" style={S.tick} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="rv" style={{ ...S.bandFoot, borderTop: 0, color: 'rgba(255,255,255,0.65)' }}>
+          <span>
+            Please read our <a href={ROUTES.terms} style={{ color: 'var(--paper)' }}>Terms &amp; Conditions</a> (including
+            cancellations and refunds) before booking.
+          </span>
+          <span>Full arrival details are shared ahead of your training day.</span>
+        </p>
       </div>
     </section>
   );

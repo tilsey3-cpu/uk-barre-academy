@@ -13,7 +13,7 @@ const S = {
   card: sx('margin: 0; border-radius: 16px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column;'),
   photoWrap: sx('position: relative; overflow: hidden;'),
   photo: sx(`display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; ${GRADE}`),
-  tag: sx('position: absolute; left: 12px; top: 12px; font-size: 13px; line-height: 18px; font-weight: 500; padding: 6px 12px; border-radius: 9999px; background: var(--ink); color: var(--paper);'),
+  tag: sx('position: absolute; left: 12px; top: 12px; font-size: 13px; line-height: 18px; font-weight: 500; padding: 6px 12px; border-radius: 9999px; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 1px rgba(255,255,255,0.35);'),
   body: sx('padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px;'),
   date: sx('font-size: 16px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em;'),
   venue: sx('font-size: 14px; line-height: 1.4; color: var(--muted);'),
@@ -26,18 +26,18 @@ export default function Founders2026() {
       <div className="w">
         <div className="split">
           <div style={{ maxWidth: 640 }}>
-            <h2 className="rv t-h2" style={{ margin: 0 }}>Our 2026 Founders programme.</h2>
+            <h2 className="rv t-h2" style={{ margin: 0 }}>Past courses.</h2>
           </div>
           <p className="rv t-body" style={S.intro}>
-            Four sold-out training days across London launched UK Barre Academy, with qualified movement professionals
-            trained in the UBA Method.
+            Our 2026 Founders programme: four sold-out training days across London, training qualified movement
+            professionals in the UBA Method.
           </p>
         </div>
         <div className="rv" style={S.stats}>
           <div style={S.stat}><span className="t-stat">{TRAINED}</span><p className="t-small" style={S.statL}>teachers trained</p></div>
           <div style={S.stat}><span className="t-stat">{FOUNDERS_2026.length}</span><p className="t-small" style={S.statL}>sold-out training days</p></div>
         </div>
-        <ul className="fdr" style={{ margin: 0, padding: 0, listStyle: 'none' }} aria-label="Completed 2026 training days">
+        <ul className="fdr" style={{ margin: 0, padding: 0, listStyle: 'none' }} aria-label="Past courses, 2026">
           {FOUNDERS_2026.map((d) => (
             <li key={d.date} className="rv">
               <figure style={S.card}>

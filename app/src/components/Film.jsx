@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '../asset.js';
 import { sx } from '../lib/sx.js';
-import { NEXT_DATE, PRICE } from '../site.js';
+import { COURSES, PRICE } from '../site.js';
 import Picture from './Picture.jsx';
 import { Sound } from './Icons.jsx';
 import BookLink from './BookLink.jsx';
@@ -187,10 +187,10 @@ export default function Film({ filmFullRef, onUpdate }) {
             </div>
           </div>
           <div className="film-r">
-            <p className="t-small" style={S.rSmall}>Next course</p>
-            <p style={S.rDate}>{NEXT_DATE.medium}</p>
-            <p className="t-small" style={S.rVenue}>{NEXT_DATE.venue}, {NEXT_DATE.area}</p>
-            <BookLink style={S.rBook}>Book · {PRICE.now} →</BookLink>
+            <p className="t-small" style={S.rSmall}>2027 dates · Booking now</p>
+            <p style={S.rDate}>{COURSES.map((c) => c.dayMonth.replace(/ (\w{3})\w*$/, ' $1')).join(' · ')}</p>
+            <p className="t-small" style={S.rVenue}>One-day intensives in London</p>
+            <BookLink style={S.rBook}>Choose a date · {PRICE.now} →</BookLink>
           </div>
         </div>
       </div>

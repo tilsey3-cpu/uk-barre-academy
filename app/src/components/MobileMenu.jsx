@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { asset } from '../asset.js';
 import { sx } from '../lib/sx.js';
-import { EMAIL, NAV, NEXT_DATE, PRICE, ROUTES } from '../site.js';
+import { EMAIL, NAV, PRICE, ROUTES } from '../site.js';
 import BookLink from './BookLink.jsx';
 import { useSite } from './Site.jsx';
 import { Close } from './Icons.jsx';
@@ -65,7 +65,7 @@ export default function MobileMenu() {
               ))}
             </nav>
             <div className="w" style={S.foot}>
-              <BookLink style={S.book}>{`Book ${NEXT_DATE.short} · ${PRICE.now} →`}</BookLink>
+              <BookLink style={S.book}>{`Book a 2027 date · ${PRICE.now} →`}</BookLink>
               <a href={ROUTES.masterclass} style={S.soon}>Free online masterclass · Register</a>
               <span className="t-small" style={S.contact}>{EMAIL} · @ukbarreacademy</span>
             </div>
