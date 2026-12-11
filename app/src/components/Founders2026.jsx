@@ -1,63 +1,102 @@
 import { sx } from '../lib/sx.js';
-import { FOUNDERS_2026, TRAINED } from '../site.js';
+import { FOUNDERS_2026, MODULES, TRAINED } from '../site.js';
+import { REVIEW_CAPTION, TESTIMONIALS } from '../testimonials.js';
 import Picture from './Picture.jsx';
 
 const GRADE = 'filter: saturate(0.85) contrast(1.04) sepia(0.06);';
 
+// Facts already stated elsewhere on the page, gathered as the programme's record.
+const RECORD = [
+  { n: TRAINED, l: 'movement professionals trained' },
+  { n: String(FOUNDERS_2026.length), l: 'training days, every one sold out' },
+  { n: String(MODULES.length), l: 'modules taught on each day' },
+  { n: '2026', l: 'the year UK Barre Academy launched' },
+];
+
+const QUOTE = TESTIMONIALS.find((t) => t.title === 'Well-balanced training');
+
 const S = {
-  section: sx('background: var(--cream); color: var(--ink);'),
-  intro: sx('margin: 0; max-width: 460px; color: var(--muted);'),
-  stats: sx('margin: clamp(28px, 4vh, 40px) 0 clamp(28px, 4vh, 40px); display: flex; flex-wrap: wrap; gap: 12px 48px;'),
-  stat: sx('display: flex; align-items: baseline; gap: 12px;'),
-  statL: sx('margin: 0; color: var(--muted);'),
-  card: sx('margin: 0; border-radius: 16px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column;'),
-  photoWrap: sx('position: relative; overflow: hidden;'),
-  photo: sx(`display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; ${GRADE}`),
-  tag: sx('position: absolute; left: 12px; top: 12px; font-size: 13px; line-height: 18px; font-weight: 500; padding: 6px 12px; border-radius: 9999px; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 1px rgba(255,255,255,0.35);'),
-  body: sx('padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px;'),
-  date: sx('font-size: 16px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em;'),
-  venue: sx('font-size: 14px; line-height: 1.4; color: var(--muted);'),
+  // The ink of the dates section fades into cream as you scroll, instead of a hard edge.
+  section: sx('position: relative; color: var(--ink); background: linear-gradient(180deg, var(--ink) 0, #2b2621 clamp(50px, 6vh, 70px), #8f877d clamp(130px, 16vh, 170px), #e9e3da clamp(200px, 24vh, 250px), var(--cream) clamp(250px, 30vh, 310px), var(--cream) 100%); padding-top: clamp(260px, 34vh, 360px);'),
+  head: sx('display: grid; gap: 20px 64px; align-items: end;'),
+  h2: sx('margin: 0; font-size: clamp(44px, 6.2vw, 96px); line-height: .95; font-weight: 400; letter-spacing: -0.045em;'),
+  lead: sx('margin: 0; max-width: 460px; color: var(--muted);'),
+  record: sx('margin: clamp(36px, 5vh, 56px) 0 clamp(36px, 5vh, 56px); padding: 0; list-style: none; display: grid; border-top: 1px solid var(--line);'),
+  recItem: sx('padding: 18px 20px 0 0; display: flex; flex-direction: column; gap: 6px;'),
+  recN: sx('font-size: clamp(40px, 4.4vw, 64px); line-height: 1; font-weight: 300; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;'),
+  recL: sx('margin: 0; font-size: 14px; line-height: 1.4; color: var(--muted); max-width: 200px;'),
+  grid: sx('margin: 0; padding: 0; list-style: none;'),
+  card: sx('position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: var(--ink); color: var(--paper); aspect-ratio: 16 / 11;'),
+  photo: sx(`position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; ${GRADE}`),
+  scrim: sx('position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,13,11,0.42) 0%, rgba(14,13,11,0) 30%, rgba(14,13,11,0) 48%, rgba(14,13,11,0.86) 100%);'),
+  tag: sx('position: absolute; left: 18px; top: 16px; font-size: 13px; line-height: 18px; font-weight: 500; padding: 6px 12px; border-radius: 9999px; background: var(--cream); color: var(--ink);'),
+  cap: sx('position: absolute; left: 22px; right: 22px; bottom: 20px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px;'),
+  when: sx('display: flex; align-items: flex-end; gap: 14px;'),
+  day: sx('font-size: clamp(64px, 6.4vw, 104px); line-height: .8; font-weight: 300; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;'),
+  month: sx('display: flex; flex-direction: column; gap: 2px; padding-bottom: 3px;'),
+  monthName: sx('font-size: clamp(22px, 2vw, 30px); line-height: 1; letter-spacing: -0.03em;'),
+  sub: sx('font-size: 14px; line-height: 1.3; color: rgba(255,255,255,0.78);'),
+  venue: sx('font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.9); text-align: right;'),
+  quote: sx('margin: clamp(40px, 6vh, 64px) auto 0; max-width: 760px; text-align: center;'),
+  q: sx('margin: 0; font-size: clamp(22px, 2vw, 30px); line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance;'),
+  qCap: sx('display: block; margin-top: 12px; font-size: 13px; color: var(--muted);'),
 };
 
-// The four completed 2026 Founders training days: proof of the launch, ahead of the 2027 dates.
+// Past courses: the four sold-out 2026 Founders training days, as a record of the launch.
 export default function Founders2026() {
   return (
-    <section id="founders" className="panel" style={S.section}>
+    <section id="founders" className="panel founders-s" style={S.section}>
       <div className="w">
-        <div className="split">
-          <div style={{ maxWidth: 640 }}>
-            <h2 className="rv t-h2" style={{ margin: 0 }}>Past courses.</h2>
-          </div>
-          <p className="rv t-body" style={S.intro}>
-            Our 2026 Founders programme: four sold-out training days across London, training qualified movement
-            professionals in the UBA Method.
+        <div className="fhead" style={S.head}>
+          <h2 className="rv" style={S.h2}>Past courses.</h2>
+          <p className="rv t-lead" style={S.lead}>
+            Our 2026 Founders programme sold out on every date. Four training days in London studios, where the first UBA
+            instructors trained in the method.
           </p>
         </div>
-        <div className="rv" style={S.stats}>
-          <div style={S.stat}><span className="t-stat">{TRAINED}</span><p className="t-small" style={S.statL}>teachers trained</p></div>
-          <div style={S.stat}><span className="t-stat">{FOUNDERS_2026.length}</span><p className="t-small" style={S.statL}>sold-out training days</p></div>
-        </div>
-        <ul className="fdr" style={{ margin: 0, padding: 0, listStyle: 'none' }} aria-label="Past courses, 2026">
+
+        <ul className="frec rv" style={S.record} aria-label="The 2026 Founders programme in numbers">
+          {RECORD.map((r) => (
+            <li key={r.l} style={S.recItem}>
+              <span style={S.recN}>{r.n}</span>
+              <p style={S.recL}>{r.l}</p>
+            </li>
+          ))}
+        </ul>
+
+        <ul className="fdr" style={S.grid} aria-label="Past courses, 2026">
           {FOUNDERS_2026.map((d) => (
-            <li key={d.date} className="rv">
-              <figure style={S.card}>
-                <div className="zoom" style={S.photoWrap}>
-                  <Picture
-                    name={d.photo}
-                    alt={d.alt}
-                    sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 1080px) calc(50vw - 48px), 300px"
-                    style={{ ...S.photo, objectPosition: d.pos }}
-                  />
-                  <span style={S.tag}>Sold out</span>
-                </div>
-                <figcaption style={S.body}>
-                  <span style={S.date}>{d.date}</span>
+            <li key={d.id} className="rv">
+              <figure className="zoom" style={S.card}>
+                <Picture
+                  name={d.photo}
+                  alt={d.alt}
+                  sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) calc(50vw - 64px), 600px"
+                  style={{ ...S.photo, objectPosition: d.pos }}
+                />
+                <div style={S.scrim} />
+                <span style={S.tag}>Sold out</span>
+                <figcaption style={S.cap}>
+                  <span style={S.when}>
+                    {d.day ? <span style={S.day}>{d.day}</span> : null}
+                    <span style={S.month}>
+                      <span style={S.monthName}>{d.month}</span>
+                      <span style={S.sub}>{d.sub}</span>
+                    </span>
+                  </span>
                   <span style={S.venue}>{d.venue}</span>
                 </figcaption>
               </figure>
             </li>
           ))}
         </ul>
+
+        {QUOTE ? (
+          <figure className="rv" style={S.quote}>
+            <blockquote style={S.q}>“{QUOTE.quote}”</blockquote>
+            <figcaption style={S.qCap}>{REVIEW_CAPTION}</figcaption>
+          </figure>
+        ) : null}
       </div>
     </section>
   );

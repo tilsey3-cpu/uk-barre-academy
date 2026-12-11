@@ -42,19 +42,15 @@ const S = {
   facts: sx('margin: 0; padding: 12px 0 0; border-top: 1px solid rgba(255,255,255,0.14); display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,0.78);'),
   price: sx('color: var(--paper); font-weight: 600;'),
   book: sx('margin-top: auto; display: flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 9999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none;'),
-  band: sx('margin-top: 16px; border-radius: 16px; background: var(--cream); color: var(--ink); padding: clamp(22px, 2.6vw, 36px);'),
-  bandHead: sx('display: flex; flex-direction: column; gap: 6px;'),
-  bandPrice: sx('display: flex; align-items: baseline; gap: 12px;'),
-  bandSub: sx('margin: 0; color: var(--muted);'),
+  band: sx('margin-top: 16px; padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.4vw, 28px); border-radius: 16px; background: var(--warm); display: grid; gap: 14px 40px; align-items: start;'),
+  bandT: sx('margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em;'),
   ticks: sx('margin: 0; padding: 0; list-style: none;'),
-  li: sx('display: flex; gap: 10px; align-items: flex-start;'),
+  li: sx('display: flex; gap: 10px; align-items: flex-start; color: rgba(255,255,255,0.86);'),
   tick: sx('flex: 0 0 auto; margin-top: 2px;'),
-  bandFoot: sx('margin: clamp(18px, 2vw, 24px) 0 0; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 13px; line-height: 1.5; color: var(--muted);'),
-  link: sx('color: var(--ink);'),
-  later: sx('margin-top: 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.18); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;'),
+  later: sx('margin-top: 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.18); padding: 14px 14px 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;'),
   laterT: sx('margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em;'),
-  laterD: sx('margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.72);'),
-  laterLink: sx('color: var(--paper); font-size: 14px; font-weight: 500; text-underline-offset: 4px; white-space: nowrap;'),
+  laterBtn: sx('display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 9999px; background: var(--cream); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;'),
+  foot: sx('margin: 20px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.65);'),
 };
 
 const dayOf = (c) => c.dayMonth.split(' ')[0];
@@ -63,7 +59,7 @@ const dayOf = (c) => c.dayMonth.split(' ')[0];
 // Stripe link), one shared fee band, the autumn date still to be confirmed, and the interest form.
 export default function DatesFee() {
   return (
-    <section id="dates" className="panel dk" style={S.section}>
+    <section id="dates" className="panel dk dates-s" style={S.section}>
       <div className="w">
         <div className="split" style={S.head}>
           <div style={{ maxWidth: 680 }}>
@@ -119,35 +115,27 @@ export default function DatesFee() {
           ))}
         </ol>
 
-        <div className="rv" style={S.later}>
-          <div>
-            <p style={S.laterT}>{LATER_2027.title}</p>
-            <p style={S.laterD}>{LATER_2027.detail}</p>
-          </div>
-          <a href={TYPEFORM_URL} {...external} style={S.laterLink}>{LATER_2027.cta} →</a>
-        </div>
-
-        <div className="rv fee-band" style={S.band}>
-          <div style={S.bandHead}>
-            <p className="t-h3" style={{ margin: 0 }}>Every date includes</p>
-            <div style={S.bandPrice}>
-              <span className="t-stat">{PRICE.now}</span>
-            </div>
-            <p className="t-small" style={S.bandSub}>Course fee, a one-off enrolment. No compulsory annual membership, licence or per-class fees.</p>
-          </div>
-          <ul className="fee-ticks" style={S.ticks}>
+        <div className="rv incl" style={S.band}>
+          <p style={S.bandT}>Every date includes</p>
+          <ul className="incl-list" style={S.ticks}>
             {INCLUDES.map((item) => (
               <li key={item} className="t-small" style={S.li}>
-                <Check size={17} color="var(--success)" style={S.tick} />
+                <Check size={17} color="var(--success-on-dark)" style={S.tick} />
                 {item}
               </li>
             ))}
           </ul>
         </div>
-        <p className="rv" style={{ ...S.bandFoot, borderTop: 0, color: 'rgba(255,255,255,0.65)' }}>
+
+        <div className="rv" style={S.later}>
+          <p style={S.laterT}>{LATER_2027.title}</p>
+          <a className="btn" href={TYPEFORM_URL} {...external} style={S.laterBtn}>{LATER_2027.cta} →</a>
+        </div>
+
+        <p className="rv" style={S.foot}>
           <span>
-            Please read our <a href={ROUTES.terms} style={{ color: 'var(--paper)' }}>Terms &amp; Conditions</a> (including
-            cancellations and refunds) before booking.
+            {PRICE.now} course fee, a one-off enrolment: no annual membership, licence or per-class fees. Please read our{' '}
+            <a href={ROUTES.terms} style={{ color: 'var(--paper)' }}>Terms &amp; Conditions</a> before booking.
           </span>
           <span>Full arrival details are shared ahead of your training day.</span>
         </p>

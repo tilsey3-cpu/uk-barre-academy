@@ -79,9 +79,9 @@ export const courseById = (id) => COURSES.find((c) => c.id === id) || NEXT_DATE;
 
 // The autumn date is not yet confirmed: shown as "to be confirmed" with the interest form, never bookable.
 export const LATER_2027 = {
-  title: 'Autumn 2027',
+  title: 'Autumn 2027 dates',
   detail: 'Saturday 2 or Sunday 3 October · City Academy or The Manor, to be confirmed',
-  cta: 'Register your interest',
+  cta: 'Register your details',
 };
 // Kept for the interest form links (footer, booking dialog).
 export const NEXT_YEAR = { year: '2027', cta: 'Register your interest' };
@@ -97,10 +97,10 @@ export const CAMPAIGN = {
 // The 2026 Founders programme: four completed training days. `photo` is a media name; all sold out.
 export const TRAINED = '50+';
 export const FOUNDERS_2026 = [
-  { date: 'Founders training day 1', venue: 'Venue to confirm', photo: 'uk-barre-academy-founding-cohort-group', alt: 'The first UK Barre Academy Founders cohort celebrating in the studio', pos: '50% 40%' },
-  { date: 'Sunday 4 October 2026', venue: 'BASE Dance Studios, Vauxhall', photo: 'uk-barre-academy-cohort-celebrating-london', alt: 'The October Founders cohort celebrating outside the studio', pos: '50% 35%' },
-  { date: 'Sunday 25 October 2026', venue: 'City Academy, Clerkenwell', photo: 'uk-barre-academy-founding-instructors-course-completed', alt: 'Founders cohort at the barre holding a UBA Certificate of Completion', pos: '50% 40%' },
-  { date: 'Saturday 5 December 2026', venue: 'The Manor, Finsbury Park', photo: 'barre-certification-training-mirror-studio', alt: 'Trainees facing the mirror at the barre during a UK Barre Academy training day', pos: '50% 55%' },
+  { id: 'f1', day: '', month: 'First cohort', sub: 'Founders training day', date: 'Founders training day 1', venue: 'Venue to confirm', photo: 'uk-barre-academy-founding-cohort-group', alt: 'The first UK Barre Academy Founders cohort celebrating in the studio', pos: '50% 40%' },
+  { id: 'f2', day: '4', month: 'October', sub: 'Sunday 2026', date: 'Sunday 4 October 2026', venue: 'BASE Dance Studios, Vauxhall', photo: 'uk-barre-academy-cohort-celebrating-london', alt: 'The October Founders cohort celebrating outside the studio', pos: '50% 30%' },
+  { id: 'f3', day: '25', month: 'October', sub: 'Sunday 2026', date: 'Sunday 25 October 2026', venue: 'City Academy, Clerkenwell', photo: 'uk-barre-academy-founding-instructors-course-completed', alt: 'Founders cohort at the barre holding a UBA Certificate of Completion', pos: '50% 40%' },
+  { id: 'f4', day: '5', month: 'December', sub: 'Saturday 2026', date: 'Saturday 5 December 2026', venue: 'The Manor, Finsbury Park', photo: 'barre-certification-training-mirror-studio', alt: 'Trainees facing the mirror at the barre during a UK Barre Academy training day', pos: '50% 55%' },
 ];
 
 // CIMSPA (confirmed by CIMSPA, October 2026): UBA is a CIMSPA Education Partner. The Barre course itself is
