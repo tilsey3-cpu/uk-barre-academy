@@ -5,13 +5,16 @@ import BookLink from './BookLink.jsx';
 import { Check } from './Icons.jsx';
 
 const INCLUDES = [
-  'Eight hours of practical, in-person training',
-  'The eight-module UBA Method',
+  '1 training day, 8 teaching hours',
+  'Led by Maggie Paterson with a qualified UBA instructor',
   'Comprehensive training manual',
-  'Online practice resource library',
-  'Practical video assessment and UBA certification',
+  'Practice video library access after the day',
+  'Occasional Zoom classes for additional support',
+  '1 year’s complimentary UBA membership',
+  'Standard practical video assessment, teaching all 8 modules',
+  'UBA certification once you pass',
   'Independent CPD accreditation',
-];
+]
 
 const GRADE = 'filter: saturate(0.82) contrast(1.05) sepia(0.07);';
 
@@ -108,7 +111,7 @@ export default function DatesFee() {
                     <span>{c.time} · Up to {MAX_PLACES}</span>
                     <span style={S.price}>{PRICE.now}</span>
                   </p>
-                  <BookLink course={c.id} style={S.book}>Book {c.dayMonth} →</BookLink>
+                  <BookLink course={c.id} style={S.book}>Pay now · {PRICE.now}</BookLink>
                 </div>
               </article>
             </li>
@@ -134,7 +137,7 @@ export default function DatesFee() {
 
         <p className="rv" style={S.foot}>
           <span>
-            {PRICE.now} course fee, a one-off enrolment: no annual membership, licence or per-class fees. Please read our{' '}
+            {PRICE.now} course fee, a one-off enrolment: no compulsory membership fee to keep teaching. Please read our{' '}
             <a href={ROUTES.terms} style={{ color: 'var(--paper)' }}>Terms &amp; Conditions</a> before booking.
           </span>
           <span>Full arrival details are shared ahead of your training day.</span>

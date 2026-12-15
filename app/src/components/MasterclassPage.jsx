@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { sx } from '../lib/sx.js';
-import { CAMPAIGN, MASTERCLASS, NEXT_DATE, PRICE, TRAINED, TYPEFORM_URL, external } from '../site.js';
+import { CAMPAIGN, MASTERCLASS, NEXT_DATE, PRICE, TRAINED } from '../site.js';
 import { SiteProvider } from './Site.jsx';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import Picture from './Picture.jsx';
 import PullQuote from './PullQuote.jsx';
+import MasterclassSignup from './MasterclassSignup.jsx';
 import { Check } from './Icons.jsx';
 
 const LEARN = [
@@ -28,9 +29,13 @@ const S = {
   btn: sx('display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 9999px; background: var(--paper); color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none;'),
   btns: sx('margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;'),
   note: sx('font-size: 13px; color: rgba(255,255,255,0.72);'),
-  body: sx('background: var(--paper);'),
+  body: sx('background: var(--cream);'),
+  figure: sx('margin: 0; position: sticky; top: 96px; border-radius: 16px; overflow: hidden; background: var(--ink);'),
+  maggie: sx('display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; filter: saturate(0.85) contrast(1.04) sepia(0.06);'),
+  figcap: sx('padding: 12px 16px; font-size: 13px; color: rgba(255,255,255,0.78);'),
+  stack: sx('display: flex; flex-direction: column; gap: 16px; min-width: 0;'),
   grid: sx('display: grid; gap: 16px;'),
-  box: sx('border-radius: 16px; background: var(--cream); padding: clamp(22px, 2.6vw, 36px); display: flex; flex-direction: column; gap: 14px;'),
+  box: sx('border-radius: 16px; background: var(--paper); padding: clamp(22px, 2.6vw, 36px); display: flex; flex-direction: column; gap: 14px;'),
   list: sx('margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;'),
   li: sx('display: flex; gap: 10px; align-items: flex-start;'),
   tick: sx('flex: 0 0 auto; margin-top: 2px;'),
@@ -43,7 +48,6 @@ const S = {
 // Registration page for the free January online masterclass. The form (MASTERCLASS.formUrl) also builds the
 // mailing list; until it is set, registration goes to the general interest form.
 export default function MasterclassPage() {
-  const formUrl = MASTERCLASS.formUrl || TYPEFORM_URL;
 
   useEffect(() => {
     try { history.scrollRestoration = 'manual'; } catch { /* unsupported */ }
@@ -70,39 +74,51 @@ export default function MasterclassPage() {
                 <span style={S.whenSub}>Online · Free · {MASTERCLASS.detail}</span>
               </div>
               <div style={S.btns}>
-                <a className="btn" href={formUrl} {...external} style={S.btn}>Register free →</a>
-                <span style={S.note}>We’ll email your joining link and UBA news. Unsubscribe at any time.</span>
+                <a className="btn" href="#register" style={S.btn}>Register free →</a>
+                <span style={S.note}>Free to join. We’ll email your joining link.</span>
               </div>
             </div>
           </section>
           <section className="panel" style={S.body}>
             <div className="w">
-              <div className="boxes" style={S.grid}>
-                <div style={S.box}>
-                  <h2 className="t-h3" style={{ margin: 0 }}>What the masterclass covers</h2>
-                  <ul style={S.list}>
-                    {LEARN.map((l) => (
-                      <li key={l} className="t-small" style={S.li}>
-                        <Check color="var(--success)" style={S.tick} />
-                        {l}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="t-small" style={S.muted}>
-                    Suitable for Pilates and yoga teachers, personal trainers, group exercise instructors, dance teachers
-                    and qualified fitness professionals. Wear comfortable clothing and have a chair or barre to hand.
-                  </p>
-                </div>
-                <div className="dk" style={S.dark}>
-                  <h2 className="t-h3" style={{ margin: 0 }}>Then train with us in 2027</h2>
-                  <p className="t-small" style={S.darkMuted}>
-                    One intensive day, eight modules, a comprehensive manual and online practice resources, followed by
-                    practical certification. {TRAINED} teachers trained in our 2026 Founders programme.
-                  </p>
-                  <p className="t-small" style={S.darkMuted}>
-                    Next course: {NEXT_DATE.long}, {NEXT_DATE.venue}, {NEXT_DATE.area} · {PRICE.now}
-                  </p>
-                  <a className="btn" href="./#dates" style={S.darkBtn}>See 2027 dates →</a>
+              <div className="mc-grid">
+                <figure className="rv zoom" style={S.figure}>
+                  <Picture
+                    name="maggie-paterson-teaching-barre-instructor-training"
+                    alt="Maggie Paterson demonstrating a retiré balance while teaching a UBA training day"
+                    sizes="(max-width: 760px) calc(100vw - 40px), 420px"
+                    style={S.maggie}
+                  />
+                  <figcaption style={S.figcap}>Maggie Paterson, founder of UK Barre Academy</figcaption>
+                </figure>
+                <div style={S.stack}>
+                  <MasterclassSignup />
+                  <div style={S.box}>
+                    <h2 className="t-h3" style={{ margin: 0 }}>What the masterclass covers</h2>
+                    <ul style={S.list}>
+                      {LEARN.map((l) => (
+                        <li key={l} className="t-small" style={S.li}>
+                          <Check color="var(--success)" style={S.tick} />
+                          {l}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="t-small" style={S.muted}>
+                      Suitable for Pilates and yoga teachers, personal trainers, group exercise instructors, dance teachers
+                      and qualified fitness professionals. Wear comfortable clothing and have a chair or barre to hand.
+                    </p>
+                  </div>
+                  <div className="dk" style={S.dark}>
+                    <h2 className="t-h3" style={{ margin: 0 }}>Then train with us in 2027</h2>
+                    <p className="t-small" style={S.darkMuted}>
+                      One training day with eight teaching hours, then practice video library access, Zoom support and
+                      practical certification. {TRAINED} teachers trained in our 2026 Founders programme.
+                    </p>
+                    <p className="t-small" style={S.darkMuted}>
+                      Next course: {NEXT_DATE.long}, {NEXT_DATE.venue}, {NEXT_DATE.area} · {PRICE.now}
+                    </p>
+                    <a className="btn" href="./#dates" style={S.darkBtn}>See 2027 dates →</a>
+                  </div>
                 </div>
               </div>
               <PullQuote title="Exceeded my expectations" />

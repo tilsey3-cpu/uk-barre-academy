@@ -5,7 +5,8 @@ export const MASTERCLASS = {
   title: 'Free online Barre masterclass',
   when: 'First week of January 2027',
   detail: 'Date and time to be confirmed',
-  formUrl: '',
+  // A form service endpoint (e.g. Formspree) for the sign-up form. Empty: the form sends a pre-filled email.
+  formAction: '',
 };
 export const EMAIL = 'hello@ukbarreacademy.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/ukbarreacademy/';
@@ -31,9 +32,9 @@ export const COURSES = [
     endISO: '2027-02-06T18:30:00+00:00',
     stripe: '',
     focus: true,
-    photo: 'barre-instructor-course-trainees-at-the-barre',
-    alt: 'Trainees smiling along the barre',
-    pos: '55% 30%',
+    photo: 'barre-instructor-training-classical-port-de-bras-at-the-barre',
+    alt: 'A trainee in a classical port de bras at the barre',
+    pos: '50% 26%',
   },
   {
     id: 'apr-2027',
@@ -49,9 +50,9 @@ export const COURSES = [
     startISO: '2027-04-18T09:30:00+01:00',
     endISO: '2027-04-18T18:30:00+01:00',
     stripe: '',
-    photo: 'barre-instructor-training-studio-sequence',
-    alt: 'Trainees moving through a sequence across the studio',
-    pos: '50% 35%',
+    photo: 'barre-instructor-training-pilates-side-plank',
+    alt: 'A trainee holding a side plank during Pilates-based core work',
+    pos: '50% 38%',
   },
   {
     id: 'jun-2027',
@@ -61,15 +62,15 @@ export const COURSES = [
     dayMonth: '5 June',
     short: 'Sat 5 Jun',
     month: 'June',
-    venue: 'Danceworks, Studio 6',
+    venue: 'Danceworks',
     area: 'Mayfair',
     time: TIME,
     startISO: '2027-06-05T09:30:00+01:00',
     endISO: '2027-06-05T18:30:00+01:00',
     stripe: '',
-    photo: 'barre-instructor-training-standing-splits',
-    alt: 'Two trainees holding standing splits at the barre',
-    pos: '40% 45%',
+    photo: 'barre-instructor-training-side-stretch-at-the-barre',
+    alt: 'Trainees in a side stretch along the barre',
+    pos: '50% 45%',
   },
 ];
 
@@ -97,10 +98,10 @@ export const CAMPAIGN = {
 // The 2026 Founders programme: four completed training days. `photo` is a media name; all sold out.
 export const TRAINED = '50+';
 export const FOUNDERS_2026 = [
-  { id: 'f1', day: '', month: 'First cohort', sub: 'Founders training day', date: 'Founders training day 1', venue: '', photo: 'uk-barre-academy-founding-cohort-group', alt: 'The first UK Barre Academy Founders cohort celebrating in the studio', pos: '50% 40%' },
-  { id: 'f2', day: '4', month: 'October', sub: 'Sunday 2026', date: 'Sunday 4 October 2026', venue: 'BASE Dance Studios, Vauxhall', photo: 'uk-barre-academy-cohort-celebrating-london', alt: 'The October Founders cohort celebrating outside the studio', pos: '50% 30%' },
-  { id: 'f3', day: '25', month: 'October', sub: 'Sunday 2026', date: 'Sunday 25 October 2026', venue: 'City Academy, Clerkenwell', photo: 'uk-barre-academy-founding-instructors-course-completed', alt: 'Founders cohort at the barre holding a UBA Certificate of Completion', pos: '50% 40%' },
-  { id: 'f4', day: '5', month: 'December', sub: 'Saturday 2026', date: 'Saturday 5 December 2026', venue: 'The Manor, Finsbury Park', photo: 'barre-certification-training-mirror-studio', alt: 'Trainees facing the mirror at the barre during a UK Barre Academy training day', pos: '50% 55%' },
+  { id: 'f-04oct', day: '4', month: 'October', sub: 'Founders Training Day', date: 'Founders Training Day, 4 October 2026', venue: 'BASE Dance Studios, Vauxhall', photo: 'uk-barre-academy-cohort-celebrating-london', alt: 'The October Founders cohort celebrating outside the studio', pos: '50% 30%' },
+  { id: 'f-25oct', day: '25', month: 'October', sub: 'Founders Training Day', date: 'Founders Training Day, 25 October 2026', venue: 'City Academy, Clerkenwell', photo: 'uk-barre-academy-founding-instructors-course-completed', alt: 'Founders cohort at the barre holding a UBA Certificate of Completion', pos: '50% 40%' },
+  { id: 'f-13nov', day: '13', month: 'November', sub: 'Founders Training Day', date: 'Founders Training Day, 13 November 2026', venue: 'Anytime Fitness', photo: 'uk-barre-academy-founders-training-day-anytime-fitness', alt: 'The November Founders cohort in port de bras in the studio at Anytime Fitness', pos: '50% 55%' },
+  { id: 'f-05dec', day: '5', month: 'December', sub: 'Founders Training Day', date: 'Founders Training Day, 5 December 2026', venue: 'The Manor', photo: 'uk-barre-academy-founders-training-day-the-manor', alt: 'The December Founders cohort posing together at the barre at The Manor', pos: '50% 45%' },
 ];
 
 // CIMSPA (confirmed by CIMSPA, October 2026): UBA is a CIMSPA Education Partner. The Barre course itself is

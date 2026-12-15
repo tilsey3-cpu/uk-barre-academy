@@ -113,9 +113,9 @@ export function llmsTxt() {
 ## The course
 
 - Format: one intensive day in person (${COURSES[0].time}), 8 modules, 8 CPD hours, up to ${MAX_PLACES} trainees.
-- After the day: up to 3 months to practise, then a practical video assessment and UBA certification.
+- After the day: up to 3 months to practise, then a practical video assessment teaching all eight modules, and UBA certification once passed.
 - Fee: ${PRICE.now}, the standard 2027 course fee, a one-off enrolment. No compulsory annual membership, licence or per-class fees.
-- Includes: the training day, a comprehensive training manual, an online practice resource library, the video assessment and certification.
+- Includes: one training day with eight teaching hours, led by Maggie Paterson with a qualified UBA instructor; a comprehensive training manual; access to the practice video library and occasional Zoom classes after the day; one year's complimentary UBA membership for resources and support; the standard practical video assessment (teaching all eight modules) and certification once passed. No compulsory membership fee to keep teaching the method.
 - Suitable for: Pilates instructors, yoga teachers, personal trainers, group exercise instructors, dance teachers, experienced dancers and other qualified fitness professionals adding Barre.
 
 ## Modules

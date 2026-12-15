@@ -69,7 +69,10 @@ export default function BookDialog({ open, onOpenChange, opener, courseId }) {
                 Cancellations: full refund more than 28 days before, 50% at 14–28 days, normally non-refundable under 14
                 days. Your statutory rights are unaffected.
               </li>
-              <li>Certification follows a successful practical assessment, normally within three months.</li>
+              <li>
+                The standard practical video assessment, teaching all 8 UBA modules, is included in the {PRICE.now} fee.
+                Certification is awarded once you pass.
+              </li>
             </ul>
             <label style={S.agree}>
               <input
@@ -98,11 +101,15 @@ export default function BookDialog({ open, onOpenChange, opener, courseId }) {
                 style={{ ...S.pay, opacity: agreed ? 1 : 0.35, pointerEvents: agreed ? 'auto' : 'none' }}
               >
                 <Lock />
-                Continue to secure payment
+                Pay {PRICE.now} securely
               </a>
             ) : (
-              <a href={TYPEFORM_URL} {...external} onClick={() => onOpenChange(false)} style={S.pay}>
-                Register your interest in this date
+              <a
+                href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Booking: ${c.long}, ${c.venue}`)}`}
+                onClick={() => onOpenChange(false)}
+                style={S.pay}
+              >
+                Email us to reserve this date
               </a>
             )}
             <p style={S.note}>

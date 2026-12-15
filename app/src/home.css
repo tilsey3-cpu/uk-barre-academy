@@ -54,6 +54,9 @@ img,video{max-width:100%}
 .book{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
 .hc-row span[aria-hidden]{transition:transform .3s var(--ease)}
 .hc-row:hover span[aria-hidden]{transform:translateX(3px)}
+.mc-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.mc-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.mc-grid{grid-template-columns:1fr}.mc-grid figure{position:static !important}.mc-row{grid-template-columns:1fr}}
 .season{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .season > li{min-width:0}
 @media (max-width:760px){.season{grid-template-columns:1fr}}
@@ -146,6 +149,9 @@ img,video{max-width:100%}
   .plan-cols{grid-template-columns:1fr}
   .hc-row span[aria-hidden]{transition:transform .3s var(--ease)}
 .hc-row:hover span[aria-hidden]{transform:translateX(3px)}
+.mc-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.mc-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.mc-grid{grid-template-columns:1fr}.mc-grid figure{position:static !important}.mc-row{grid-template-columns:1fr}}
 .season{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .season > li{min-width:0}
 @media (max-width:760px){.season{grid-template-columns:1fr}}

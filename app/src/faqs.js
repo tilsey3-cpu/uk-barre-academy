@@ -16,11 +16,26 @@ export const FAQS = [
   {
     q: `Is the video assessment included in the ${PRICE.now} course fee?`,
     a: [
-      `Yes. Your practical video assessment is included in the ${PRICE.now} course fee, along with your training manual and access to our online practice resources.`,
-      'After your training day, you’ll have up to three months to practise and prepare.',
-      'You’ll then submit a video of yourself teaching three UBA modules to at least two participants. One of your chosen modules must be Module 5 or Module 7.',
+      `Yes. The standard practical video assessment is included in the ${PRICE.now} course fee.`,
+      'After your training day, you’ll have up to three months to practise and prepare, with access to the UBA practice video library and occasional Zoom classes for additional support.',
+      'You’ll then submit a practical video of yourself teaching all eight UBA modules, closely following what we teach on the day.',
       'There are no additional written assignments to complete after the training day.',
       'Certification is awarded once you’ve successfully passed your practical assessment.',
+    ],
+  },
+  {
+    q: `What does the ${PRICE.now} course fee include?`,
+    a: [
+      'One full day of in-person training with eight teaching hours, led by Maggie Paterson with a qualified UBA instructor.',
+      'After attending, you’ll automatically receive:',
+      [
+        'Access to the UBA practice video library',
+        'Occasional Zoom classes for additional support',
+        'One year’s complimentary UBA membership for resources and support',
+        'Your UK Barre Academy Instructor Training Manual',
+        'The standard practical video assessment and certification once you pass',
+      ],
+      'There is no compulsory membership fee to keep teaching the method.',
     ],
   },
   {
@@ -53,7 +68,7 @@ export const FAQS = [
       'Absolutely. Our aim is to give you the knowledge, structure and confidence to make the UK Barre Academy method your own.',
       'Once you’ve successfully completed your assessment, you can teach Barre independently, including under your own name or business, provided you have the appropriate professional qualifications, insurance and any approvals required by the venue or employer.',
       'You’ll also be entitled to describe yourself as a UK Barre Academy Certified Instructor, in accordance with our branding guidelines.',
-      'Your certification does not expire. Optional UBA Active Instructor Membership is available for those who would like continued resources, updates and additional branding benefits.',
+      'Your certification does not expire, and there is no compulsory membership fee to keep teaching the method. Every trainee receives one year’s complimentary UBA membership for resources and support.',
       'UBA certification does not authorise you to train or certify other instructors in the UBA method.',
     ],
   },
@@ -70,7 +85,7 @@ export const FAQS = [
     q: 'Who accredits the CPD hours?',
     a: [
       'UK Barre Academy’s instructor training has been independently assessed and accredited by The CPD Standards Office.',
-      'The programme includes eight hours of practical instructor training, followed by a practical teaching assessment.',
+      'The programme is one training day with eight teaching hours, followed by a practical video assessment teaching all eight modules.',
       'Following successful completion, instructors receive their UK Barre Academy Instructor Certification, recognising their specialist training and practical teaching competence.',
     ],
   },

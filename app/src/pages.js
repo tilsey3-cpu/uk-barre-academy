@@ -11,6 +11,13 @@ export const PAGES = {
     title: 'UK Barre Academy | Raising the Standard of Barre Education',
     description: `CPD-accredited Barre instructor training in London, rooted in ballet. 2027 dates: ${COURSES.map((c) => c.dayMonth).join(', ')}. ${PRICE.now}, booking now.`,
   },
+  'booking-confirmed': {
+    file: 'booking-confirmed.html',
+    path: '/booking-confirmed',
+    title: 'Booking Confirmed | UK Barre Academy',
+    description: 'Your UK Barre Academy instructor training place is booked.',
+    hidden: true,
+  },
   masterclass: {
     file: 'masterclass.html',
     path: '/masterclass',

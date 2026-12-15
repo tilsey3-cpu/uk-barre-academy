@@ -14,16 +14,16 @@ const SUITABLE = [
 ];
 
 const INCLUDES = [
-  'Full practical training day',
-  '8-module UBA Method',
+  '1 training day, 8 teaching hours',
+  'Led by Maggie Paterson with a qualified UBA instructor',
   'Comprehensive training manual',
-  'Online practice resource library',
-  'Up to 3 months to practise',
-  'Practical video assessment',
-  'Certification on successful assessment',
+  'Practice video library access',
+  'Occasional Zoom classes for support',
+  '1 year’s complimentary UBA membership',
+  'Standard practical video assessment',
+  'Certification once you pass',
   'CPD-accredited specialist training',
-  'No compulsory annual membership',
-  'No ongoing licence or per-class fees',
+  'No compulsory membership fee to keep teaching',
 ];
 
 const PROMISES = [

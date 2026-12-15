@@ -51,6 +51,15 @@
       2000
     ]
   },
+  "barre-instructor-training-classical-port-de-bras-at-the-barre": {
+    "width": 1066,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1066
+    ]
+  },
   "barre-instructor-training-london-trainees": {
     "width": 1333,
     "height": 2000,
@@ -59,6 +68,15 @@
       800,
       1200,
       1333
+    ]
+  },
+  "barre-instructor-training-pilates-side-plank": {
+    "width": 1066,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1066
     ]
   },
   "barre-instructor-training-plie-at-the-barre": {
@@ -70,6 +88,15 @@
       1200,
       1600,
       1648
+    ]
+  },
+  "barre-instructor-training-side-stretch-at-the-barre": {
+    "width": 1066,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1066
     ]
   },
   "barre-instructor-training-standing-splits": {
@@ -254,6 +281,27 @@
       1467
     ]
   },
+  "maggie-paterson-teaching-barre-instructor-training": {
+    "width": 1066,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1066
+    ]
+  },
+  "uba-training-day-studio-set-up-manuals": {
+    "width": 2000,
+    "height": 1250,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920,
+      2000
+    ]
+  },
   "uk-barre-academy-barre-instructor-training-london": {
     "width": 1920,
     "height": 1080,
@@ -268,6 +316,30 @@
   "uk-barre-academy-cohort-celebrating-london": {
     "width": 2000,
     "height": 1334,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920,
+      2000
+    ]
+  },
+  "uk-barre-academy-founders-training-day-anytime-fitness": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920,
+      2000
+    ]
+  },
+  "uk-barre-academy-founders-training-day-the-manor": {
+    "width": 2000,
+    "height": 1640,
     "widths": [
       480,
       800,
