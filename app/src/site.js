@@ -15,7 +15,9 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/ukbarreacademy/';
 // `stripe` is each date's own Stripe payment link (£375). Until a link is filled in, that date's Book
 // buttons open the terms step with "Register your interest" in place of payment, so nobody can pay the wrong
 // amount. `focus` marks the date the marketing push concentrates on (the hero and booking bar sell it).
+// Times differ by venue (BASE runs 10am–7pm), so each date carries its own; there is no blanket time.
 const TIME = '9:30am–6:30pm';
+export const TIMES_NOTE = 'See individual dates for times';
 export const COURSES = [
   {
     id: 'feb-2027',
@@ -46,9 +48,9 @@ export const COURSES = [
     month: 'April',
     venue: 'BASE Dance Studios',
     area: 'Vauxhall',
-    time: TIME,
-    startISO: '2027-04-18T09:30:00+01:00',
-    endISO: '2027-04-18T18:30:00+01:00',
+    time: '10am–7pm',
+    startISO: '2027-04-18T10:00:00+01:00',
+    endISO: '2027-04-18T19:00:00+01:00',
     stripe: 'https://buy.stripe.com/eVq9AT38WcN8fELeNpasg05',
     photo: 'barre-instructor-training-pilates-side-plank',
     alt: 'A trainee holding a side plank during Pilates-based core work',

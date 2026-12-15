@@ -68,7 +68,7 @@ export default function DatesFee() {
           <div style={{ maxWidth: 680 }}>
             <h2 className="rv t-h2" style={{ margin: 0 }}>Train with us in 2027.</h2>
             <p className="rv t-body" style={S.intro}>
-              Three one-day intensives in London dance studios, {NEXT_DATE.time}. Up to {MAX_PLACES} trainees on each
+              Three one-day intensives in London dance studios. See individual dates for times. Up to {MAX_PLACES} trainees on each
               date, {PRICE.now}.
             </p>
           </div>

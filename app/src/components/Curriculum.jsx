@@ -1,5 +1,5 @@
 import { sx } from '../lib/sx.js';
-import { MODULES, NEXT_DATE } from '../site.js';
+import { MODULES, TIMES_NOTE } from '../site.js';
 import PullQuote from './PullQuote.jsx';
 import { Clock } from './Icons.jsx';
 
@@ -50,7 +50,7 @@ export default function Curriculum() {
           </p>
           <span className="rv t-small" style={S.pill}>
             <Clock />
-            One intensive day · {NEXT_DATE.time}
+            One intensive day · {TIMES_NOTE}
           </span>
         </div>
         <ol className="mods rv" style={S.list}>

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { asset } from '../asset.js';
 import { sx } from '../lib/sx.js';
-import { CAMPAIGN, COURSES, NEXT_DATE, PRICE, TRAINED } from '../site.js';
+import { CAMPAIGN, COURSES, PRICE, TIMES_NOTE, TRAINED } from '../site.js';
 import Picture from './Picture.jsx';
 import BookLink from './BookLink.jsx';
 import { CimspaLogo, CpdBadge } from './Accreditation.jsx';
@@ -109,7 +109,7 @@ export default function Hero() {
               ))}
             </ul>
             <span style={S.meta}>
-              One-day intensive · {NEXT_DATE.time} · <b style={S.now}>{PRICE.now}</b>
+              One-day intensive · {TIMES_NOTE} · <b style={S.now}>{PRICE.now}</b>
             </span>
             <a className="btn hc-cta" href="#dates" style={S.cta}>See the 2027 dates →</a>
           </div>
