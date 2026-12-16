@@ -1,12 +1,16 @@
 export const SITE_URL = 'https://ukbarreacademy.com';
 export const TYPEFORM_URL = 'https://form.typeform.com/to/gfdb0Bcd';
-// The free January masterclass registration form. Empty until the form exists: the page then uses the interest form.
+// The free Zoom barre class (Tuesday 5 January 2027, 7–8pm) and its MailerLite registration form.
 export const MASTERCLASS = {
-  title: 'Free online Barre masterclass',
-  when: 'First week of January 2027',
-  detail: 'Date and time to be confirmed',
-  // A form service endpoint (e.g. Formspree) for the sign-up form. Empty: the form sends a pre-filled email.
-  formAction: '',
+  title: 'Free Zoom barre class',
+  when: 'Tuesday 5 January 2027',
+  short: 'Tue 5 Jan',
+  time: '7–8pm',
+  detail: 'Live on Zoom with Maggie Paterson',
+  // MailerLite embedded form "Website: Zoom barre class registration" → group "Zoom barre class (5 January 2027)".
+  // The form uses double opt-in, so registrants confirm their email first. If the post fails, the form falls
+  // back to a pre-filled email to hello@ so no registration is lost. Empty: email only.
+  formAction: 'https://assets.mailerlite.com/jsonp/2698693/forms/207021616436086624/subscribe',
 };
 export const EMAIL = 'hello@ukbarreacademy.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/ukbarreacademy/';

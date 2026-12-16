@@ -66,7 +66,7 @@ export default function MobileMenu() {
             </nav>
             <div className="w" style={S.foot}>
               <BookLink style={S.book}>{`Book a 2027 date · ${PRICE.now} →`}</BookLink>
-              <a href={ROUTES.masterclass} style={S.soon}>Free online masterclass · Register</a>
+              <a href={ROUTES.masterclass} style={S.soon}>Free Zoom barre class · Tue 5 Jan, 7–8pm</a>
               <span className="t-small" style={S.contact}>{EMAIL} · @ukbarreacademy</span>
             </div>
           </Dialog.Content>

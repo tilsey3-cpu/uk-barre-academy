@@ -21,8 +21,8 @@ export const PAGES = {
   masterclass: {
     file: 'masterclass.html',
     path: '/masterclass',
-    title: 'Free Online Barre Masterclass | UK Barre Academy',
-    description: 'A free online Barre masterclass with Maggie Paterson, introducing the UBA Method to movement professionals. Register for your place.',
+    title: 'Free Zoom Barre Class, 5 January | UK Barre Academy',
+    description: 'A free live Zoom barre class with Maggie Paterson on Tuesday 5 January 2027, 7–8pm, introducing the UBA Method. Register for your place.',
   },
   ...Object.fromEntries(
     POLICY_ORDER.map((slug) => [

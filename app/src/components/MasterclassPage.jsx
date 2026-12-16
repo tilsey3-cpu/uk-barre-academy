@@ -45,8 +45,7 @@ const S = {
   darkBtn: sx('align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 9999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none;'),
 };
 
-// Registration page for the free January online masterclass. The form (MASTERCLASS.formUrl) also builds the
-// mailing list; until it is set, registration goes to the general interest form.
+// Registration page for the free Zoom barre class (Tuesday 5 January 2027, 7–8pm). Registrations go to MailerLite.
 export default function MasterclassPage() {
 
   useEffect(() => {
@@ -71,11 +70,11 @@ export default function MasterclassPage() {
               </p>
               <div style={S.when}>
                 <span style={S.whenMain}>{MASTERCLASS.when}</span>
-                <span style={S.whenSub}>Online · Free · {MASTERCLASS.detail}</span>
+                <span style={S.whenSub}>{MASTERCLASS.time} · On Zoom · Free</span>
               </div>
               <div style={S.btns}>
                 <a className="btn" href="#register" style={S.btn}>Register free →</a>
-                <span style={S.note}>Free to join. We’ll email your joining link.</span>
+                <span style={S.note}>Free to join. We’ll email your Zoom link.</span>
               </div>
             </div>
           </section>
@@ -94,7 +93,7 @@ export default function MasterclassPage() {
                 <div style={S.stack}>
                   <MasterclassSignup />
                   <div style={S.box}>
-                    <h2 className="t-h3" style={{ margin: 0 }}>What the masterclass covers</h2>
+                    <h2 className="t-h3" style={{ margin: 0 }}>What the class covers</h2>
                     <ul style={S.list}>
                       {LEARN.map((l) => (
                         <li key={l} className="t-small" style={S.li}>

@@ -1,5 +1,5 @@
 import { sx } from '../lib/sx.js';
-import { COURSES, LATER_2027, MAX_PLACES, NEXT_DATE, PRICE, ROUTES, TYPEFORM_URL, external } from '../site.js';
+import { COURSES, LATER_2027, MASTERCLASS, MAX_PLACES, NEXT_DATE, PRICE, ROUTES, TYPEFORM_URL, external } from '../site.js';
 import Picture from './Picture.jsx';
 import BookLink from './BookLink.jsx';
 import { Check } from './Icons.jsx';
@@ -133,6 +133,13 @@ export default function DatesFee() {
         <div className="rv" style={S.later}>
           <p style={S.laterT}>{LATER_2027.title}</p>
           <a className="btn" href={TYPEFORM_URL} {...external} style={S.laterBtn}>{LATER_2027.cta} →</a>
+        </div>
+
+        <div className="rv" style={S.later}>
+          <p style={S.laterT}>
+            {MASTERCLASS.title}: {MASTERCLASS.when}, {MASTERCLASS.time}
+          </p>
+          <a className="btn" href={ROUTES.masterclass} style={S.laterBtn}>Register free →</a>
         </div>
 
         <p className="rv" style={S.foot}>

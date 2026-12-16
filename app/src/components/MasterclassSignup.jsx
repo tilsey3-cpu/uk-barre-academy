@@ -18,9 +18,9 @@ const S = {
   link: sx('color: var(--ink);'),
 };
 
-// The masterclass's own sign-up (kept apart from the training interest form). With MASTERCLASS.formAction set
-// (a form service endpoint, e.g. Formspree), it posts there and confirms on the page; until then it opens a
-// pre-filled email to hello@ukbarreacademy.com, so registrations still arrive.
+// The Zoom class's own sign-up (kept apart from the training interest form). It posts to the MailerLite form in
+// MASTERCLASS.formAction and confirms on the page; if that fails it opens a pre-filled email to hello@, so
+// registrations still arrive.
 export default function MasterclassSignup() {
   const [state, setState] = useState('idle');
 
@@ -28,27 +28,37 @@ export default function MasterclassSignup() {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const data = Object.fromEntries(f.entries());
+    const mailto = () => {
+      const body = `Please register me for the free Zoom barre class on ${MASTERCLASS.when}, ${MASTERCLASS.time}.\n\nName: ${data.name}\nEmail: ${data.email}\nI teach: ${data.role || '-'}\nUBA news by email: ${data.news ? 'yes' : 'no'}`;
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Zoom barre class registration')}&body=${encodeURIComponent(body)}`;
+      setState('mailto');
+    };
     if (MASTERCLASS.formAction) {
       setState('sending');
+      const ml = new FormData();
+      ml.append('fields[email]', data.email);
+      ml.append('fields[name]', data.name);
+      ml.append('ml-submit', '1');
+      ml.append('anticsrf', 'true');
       try {
-        const r = await fetch(MASTERCLASS.formAction, { method: 'POST', headers: { Accept: 'application/json' }, body: f });
-        setState(r.ok ? 'done' : 'error');
+        const r = await fetch(MASTERCLASS.formAction, { method: 'POST', body: ml });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.success !== false) setState('done');
+        else mailto();
       } catch {
-        setState('error');
+        mailto();
       }
       return;
     }
-    const body = `Please register me for the free online Barre masterclass.\n\nName: ${data.name}\nEmail: ${data.email}\nI teach: ${data.role || '-'}\nUBA news by email: ${data.news ? 'yes' : 'no'}`;
-    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Free masterclass registration')}&body=${encodeURIComponent(body)}`;
-    setState('mailto');
+    mailto();
   };
 
   return (
     <form id="register" className="rv" style={S.form} onSubmit={onSubmit}>
-      <h2 className="t-h3" style={S.h}>Register for the free masterclass</h2>
-      <p className="t-small" style={S.sub}>We’ll email your joining link as soon as the date and time are confirmed.</p>
+      <h2 className="t-h3" style={S.h}>Register for the free Zoom class</h2>
+      <p className="t-small" style={S.sub}>{MASTERCLASS.when}, {MASTERCLASS.time}. We’ll email your Zoom joining link before the class.</p>
       {state === 'done' ? (
-        <p role="status" style={S.done}>You’re registered. Look out for your joining link by email.</p>
+        <p role="status" style={S.done}>Thank you. Please check your inbox and confirm your email address to complete your registration. Your Zoom joining link follows before the class.</p>
       ) : (
         <>
           <div className="mc-row" style={S.row}>

@@ -56,7 +56,7 @@ export default function Footer() {
             <p className="t-label" style={S.label}>Contact</p>
             <p style={{ margin: 0 }}><a className="ul" href={`mailto:${EMAIL}`} style={S.link}>{EMAIL}</a></p>
             <p style={{ margin: '12px 0 0' }}>
-              <a href={ROUTES.masterclass} style={S.link}>Free online masterclass →</a>
+              <a href={ROUTES.masterclass} style={S.link}>Free Zoom barre class, 5 January →</a>
             </p>
             <a className="btn" href={INSTAGRAM_URL} {...external} style={S.insta}><Instagram />@ukbarreacademy</a>
           </div>

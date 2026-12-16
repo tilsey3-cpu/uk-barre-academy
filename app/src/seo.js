@@ -1,5 +1,5 @@
 import { FAQS, answerText } from './faqs.js';
-import { COURSES, EMAIL, FOUNDERS_2026, INSTAGRAM_URL, LATER_2027, MAX_PLACES, MODULES, PRICE, ROUTES, SITE_URL, TRAINED, TYPEFORM_URL } from './site.js';
+import { COURSES, EMAIL, FOUNDERS_2026, INSTAGRAM_URL, LATER_2027, MASTERCLASS, MAX_PLACES, MODULES, PRICE, ROUTES, SITE_URL, TRAINED, TYPEFORM_URL } from './site.js';
 
 // Structured data and the llms.txt summary, built from site.js so they change with the dates and prices.
 // Only facts that appear on the page itself go in here.
@@ -131,9 +131,9 @@ ${COURSES.map((c) => `- ${c.long}, ${c.time}, at ${c.venue}, ${c.area}, London. 
 
 ${FOUNDERS_2026.map((d) => `- ${d.date}${d.venue ? `, ${d.venue}` : ''}`).join('\n')}
 
-## Free online masterclass
+## Free Zoom barre class
 
-- A free online Barre masterclass introducing the UBA Method. Register: ${SITE_URL}/${ROUTES.masterclass.replace('./', '')}
+- ${MASTERCLASS.when}, ${MASTERCLASS.time}, live on Zoom with Maggie Paterson, introducing the UBA Method. Free. Register: ${SITE_URL}/${ROUTES.masterclass.replace('./', '')}
 
 ## Frequently asked questions
 
@@ -142,7 +142,7 @@ ${FAQS.map((f) => `### ${f.q}\n\n${answerText(f.a)}`).join('\n\n')}
 ## Pages
 
 - [Homepage](${SITE_URL}/): the method, Maggie Paterson, the curriculum, reviews, 2027 dates and fee
-- [Free online masterclass](${SITE_URL}/masterclass)
+- [Free Zoom barre class, 5 January 2027](${SITE_URL}/masterclass)
 - [Terms and Conditions](${SITE_URL}/terms-and-conditions): booking, cancellations and refunds
 - [Privacy Policy](${SITE_URL}/privacy-policy)
 - [Complaints Policy](${SITE_URL}/complaints-policy)
