@@ -31,7 +31,7 @@ const S = {
   note: sx('font-size: 13px; color: rgba(255,255,255,0.72);'),
   body: sx('background: var(--cream);'),
   figure: sx('margin: 0; position: sticky; top: 96px; border-radius: 16px; overflow: hidden; background: var(--ink);'),
-  maggie: sx('display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; filter: saturate(0.85) contrast(1.04) sepia(0.06);'),
+  maggie: sx('display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 50%; filter: saturate(0.85) contrast(1.04) sepia(0.06);'),
   figcap: sx('padding: 12px 16px; font-size: 13px; color: rgba(255,255,255,0.78);'),
   stack: sx('display: flex; flex-direction: column; gap: 16px; min-width: 0;'),
   grid: sx('display: grid; gap: 16px;'),
@@ -83,9 +83,9 @@ export default function MasterclassPage() {
               <div className="mc-grid">
                 <figure className="rv zoom" style={S.figure}>
                   <Picture
-                    name="maggie-paterson-teaching-barre-instructor-training"
-                    alt="Maggie Paterson demonstrating a retiré balance while teaching a UBA training day"
-                    sizes="(max-width: 760px) calc(100vw - 40px), 420px"
+                    name="maggie-paterson-free-zoom-barre-class"
+                    alt="Maggie Paterson in a UBA top, reaching into a deep lunge at the barre in her studio"
+                    sizes="(max-width: 760px) calc(100vw - 40px), 480px"
                     style={S.maggie}
                   />
                   <figcaption style={S.figcap}>Maggie Paterson, founder of UK Barre Academy</figcaption>
