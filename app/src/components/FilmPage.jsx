@@ -5,7 +5,7 @@ import { SiteProvider } from './Site.jsx';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 
-// Hidden page for the Christmas email: the full UBA film (1080p, served from /media), the 2027 dates and the
+// Hidden film page (linked from emails): the full UBA film (1080p, served from /media), the 2027 dates and the
 // free Zoom class. Reachable only by its link (/film); noindex and left out of the sitemap.
 export const FILM_SRC = 'media/uba-film-2027.mp4';
 export const FILM_POSTER = 'media/uba-film-poster.jpg';
@@ -40,9 +40,9 @@ export default function FilmPage() {
           <section style={S.section}>
             <div className="w">
               <div style={S.inner}>
-                <h1 className="t-h2" style={{ margin: 0 }}>Merry Christmas from UK Barre Academy.</h1>
+                <h1 className="t-h2" style={{ margin: 0 }}>Watch the UBA film.</h1>
                 <p className="t-body" style={S.lead}>
-                  Thank you for being part of our first year. Watch the film, then join us in 2027.
+                  Maggie Paterson on the UBA method, and what training with UK Barre Academy looks like. 3:45, with subtitles.
                 </p>
                 <div style={S.frame}>
                   <video

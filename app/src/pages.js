@@ -21,7 +21,7 @@ export const PAGES = {
   film: {
     file: 'film.html',
     path: '/film',
-    title: 'Merry Christmas | UK Barre Academy',
+    title: 'Watch the UBA Film | UK Barre Academy',
     description: 'Watch the UK Barre Academy film with Maggie Paterson, and see the 2027 training dates.',
     hidden: true,
   },
