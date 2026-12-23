@@ -557,3 +557,7 @@ html:has(.topbar){scroll-padding-top:80px}
   .vl-ov-bar{gap:10px}
   .vl-done{height:44px;padding:0 18px 0 12px;font-size:14px}
 }
+
+/* Hidden Christmas film page */
+.fp-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+@media (max-width:760px){.fp-grid{grid-template-columns:1fr}}

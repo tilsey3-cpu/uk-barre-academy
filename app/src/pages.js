@@ -18,6 +18,13 @@ export const PAGES = {
     description: 'Your UK Barre Academy instructor training place is booked.',
     hidden: true,
   },
+  film: {
+    file: 'film.html',
+    path: '/film',
+    title: 'Merry Christmas | UK Barre Academy',
+    description: 'Watch the UK Barre Academy film with Maggie Paterson, and see the 2027 training dates.',
+    hidden: true,
+  },
   masterclass: {
     file: 'masterclass.html',
     path: '/masterclass',
